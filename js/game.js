@@ -819,7 +819,7 @@ function attachGuns(u,m,kinds){const find=re=>{let r=null;m.traverse(n=>{if(!r&&
 function ent(e,mk){if(!e._m){e._m=mk(e);dynG.add(e._m);dyn.push(e);}e._s=frameId;return e._m;}
 const MK={};
 function mkMarker(col,l){const G=new THREE.Group();const c=new THREE.Mesh(CYL,new THREE.MeshBasicMaterial({color:new THREE.Color(col),transparent:true,opacity:0.4,side:THREE.DoubleSide,depthWrite:false,toneMapped:false}));c.position.y=22;G.add(c);const s=textSprite(l,col,0.28);s.position.y=56;G.add(s);G.userData.c=c;scene.add(G);return G;}
-function setMarker(k,x,y,vis){const m=MK[k];m.visible=vis;if(!vis)return;m.position.set(x,Hg(x,y),y);const s=1+Math.sin(time*4)*0.08;m.userData.c.scale.set(s,1,s);}
+function setMarker(k,x,y,vis){const m=MK[k];vis=vis&&!CUT;m.visible=vis;if(!vis)return;m.position.set(x,Hg(x,y),y);const s=1+Math.sin(time*4)*0.08;m.userData.c.scale.set(s,1,s);}
 function init3D(){
  ren=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,powerPreference:'high-performance'});ren.outputColorSpace=THREE.SRGBColorSpace;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=0.82;if(!new URLSearchParams(location.search).has('nofx'))initFX();
  ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;

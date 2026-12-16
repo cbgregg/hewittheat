@@ -1058,35 +1058,45 @@
    "intro": [
     {
      "w": "sam",
-     "t": "Sam Reyes, Everett Ledger. I am the newsroom. All of it."
+     "t": "Welcome to the Everett Ledger. I am the newsroom. All of it.",
+     "d": "[fast, wry] Welcome to the Everett Ledger. I am the newsroom. [pause] All of it.",
+     "g": 0.4
     },
     {
      "w": "danny",
-     "t": "Marge said you needed a driver."
+     "t": "What happened to the rest of it?",
+     "d": "[dry] What happened to the rest of it?",
+     "g": 0.3
+    },
+    {
+     "w": "sam",
+     "t": "Bought, sold, and laid off. I kept the keys because nobody asked for them back.",
+     "d": "[rapid, gallows humor] Bought, sold, and laid off. I kept the keys because nobody asked for them back.",
+     "g": 0.6
+    },
+    {
+     "w": "sam",
+     "t": "I need a number. The ballpark had a price. Then it had a bigger one. Nobody will show me the estimate.",
+     "d": "[leaning in, quick] I need a number. The ballpark had a price. Then it had a bigger one. Nobody will show me the estimate.",
+     "g": 0.4
+    },
+    {
+     "w": "sam",
+     "t": "The contractor keeps the binders in a box truck by the station. I'm a reporter. I can't steal a truck.",
+     "d": "[matter-of-fact, quick] The contractor keeps the binders in a box truck by the station. I'm a reporter. I can't steal a truck.",
+     "g": 0.5
     },
     {
      "w": "danny",
-     "t": "What happened to the rest of it?"
+     "t": "But you can ask me to.",
+     "d": "[flat] But you can ask me to.",
+     "g": 0.35
     },
     {
      "w": "sam",
-     "t": "Bought, sold, and laid off. I kept the keys because nobody asked for them back."
-    },
-    {
-     "w": "sam",
-     "t": "I need a number. The ballpark had a price. Then it had a bigger one. Nobody will show me the estimate."
-    },
-    {
-     "w": "sam",
-     "t": "The contractor keeps the binders in a box truck by the station. I am a reporter. I can't steal a truck."
-    },
-    {
-     "w": "danny",
-     "t": "But you can ask me to."
-    },
-    {
-     "w": "sam",
-     "t": "I would call it sourcing."
+     "t": "I would call it sourcing.",
+     "d": "[innocent, quick] I would call it sourcing.",
+     "p": 0.25
     }
    ],
    "steps": [
@@ -1099,11 +1109,29 @@
      "done": [
       {
        "w": "dee",
-       "t": "Danny. That is not your truck."
+       "t": "Danny. That is not your truck.",
+       "d": "[deadpan] Danny. [pause] That is not your truck.",
+       "r": 1,
+       "g": 0.4
       },
       {
        "w": "danny",
-       "t": "It's a loaner."
+       "t": "It's a loaner.",
+       "d": "[unconvincing] It's a loaner.",
+       "g": 0.5
+      },
+      {
+       "w": "dee",
+       "t": "From who?",
+       "d": "[flat] From who?",
+       "r": 1,
+       "g": 0.6
+      },
+      {
+       "w": "danny",
+       "t": "Journalism.",
+       "d": "[dry] Journalism.",
+       "p": 0.3
       }
      ]
     },
@@ -1117,34 +1145,59 @@
    "outro": [
     {
      "w": "sam",
-     "t": "Look at this. A new total every month, and every one of them stamped final."
+     "t": "Look at this. A new total every month, and every one of them stamped final.",
+     "d": "[flipping pages, incredulous laugh] Look at this. A new total every month... and every one of them stamped FINAL.",
+     "g": 0.4
     },
     {
      "w": "danny",
-     "t": "Where is the extra going?"
+     "t": "What's the last one say?",
+     "d": "[low] What's the last one say?",
+     "g": 0.3
     },
     {
      "w": "sam",
-     "t": "That is the story. Somebody is selling the city the dirt under home plate. Guess who owns the dirt."
+     "t": "One hundred forty four million. Ninety two of it borrowed short term, like a man paying his rent with a different credit card.",
+     "d": "[reading, then dry] One hundred forty-four million. Ninety-two of it borrowed short term... like a man paying his rent with a different credit card.",
+     "g": 0.6
+    },
+    {
+     "w": "danny",
+     "t": "Where is the extra going?",
+     "d": "[quiet] Where is the extra going?",
+     "g": 0.3
+    },
+    {
+     "w": "sam",
+     "t": "That is the story. Somebody is selling the city the dirt under home plate. Guess who owns the dirt.",
+     "d": "[lowered, intent] That is the story. Somebody is selling the city the dirt under home plate. [pause] Guess who owns the dirt."
     }
    ],
-   "news": "The Everett Ledger reports the ballpark estimate has grown by tens of millions. Mayor Dale Hargrove calls the number, quote, a rough ballpark figure.",
+   "news": "The Everett Ledger reports the ballpark estimate has reached one hundred forty four million dollars. Mayor Dale Hargrove calls the number, quote, a rough ballpark figure.",
    "post": [
     {
      "w": "hargrove",
-     "t": "Somebody took a truck, Lyle. With your binders in it."
+     "t": "Somebody took a truck, Lyle. With your binders in it.",
+     "d": "[rattled, hushed] Somebody took a truck, Lyle. With your binders in it.",
+     "g": 0.4
     },
     {
      "w": "pruitt",
-     "t": "Binders are paper, Mayor. Paper burns, paper gets lost, paper gets explained."
+     "t": "Binders are paper, Mayor. Paper burns, paper gets lost, paper gets explained.",
+     "d": "[soothing drawl] Binders are paper, Mayor. Paper burns... paper gets lost... paper gets explained.",
+     "g": 0.7
     },
     {
      "w": "hargrove",
-     "t": "I ran on honest numbers."
+     "t": "I ran on honest numbers.",
+     "d": "[stiff, wounded] I ran on honest numbers.",
+     "g": 0.4
     },
     {
      "w": "pruitt",
-     "t": "You ran on a ballpark. I am just the man who knows what it costs."
+     "t": "You ran on a ballpark. I am just the man who knows what it costs.",
+     "d": "[gentle, final] You ran on a ballpark. I am just the man who knows what it costs.",
+     "p": 0.35
     }
    ]
   },
@@ -1159,23 +1212,32 @@
    "intro": [
     {
      "w": "cong",
-     "t": "You're the driver? Wonderful. Whit Brannigan, your congressman. I am late for three ribbons."
+     "t": "You're the driver? Wonderful. Whit Brannigan, your congressman. I am late for three ribbons.",
+     "d": "[booming, genial] You're the driver? Wonderful! Whit Brannigan, your congressman. I am late for three ribbons.",
+     "g": 0.4
     },
     {
      "w": "danny",
-     "t": "Three."
+     "t": "Three.",
+     "d": "[flat] Three.",
+     "g": 0.3
     },
     {
      "w": "cong",
-     "t": "A bus shelter, a crane, and a hot dog stand at the arena. Federal dollars at work."
+     "t": "A bus shelter, a crane, and a hot dog stand at the arena. Federal dollars at work.",
+     "d": "[proud, folksy] A bus shelter, a crane, and a hot dog stand at the arena. Federal dollars at work.",
+     "g": 0.5
     },
     {
      "w": "danny",
-     "t": "I have a truck full of borrowed binders on my mind, sir."
+     "t": "Sir, I've got a lot on my mind. Some of it is in binders.",
+     "d": "[careful, dry] Sir, I've got a lot on my mind. Some of it is in binders.",
+     "g": 0.3
     },
     {
      "w": "cong",
-     "t": "I did not hear that. I never hear anything. It is how I have lasted."
+     "t": "I did not hear that. I never hear anything. It is how I have lasted.",
+     "d": "[cheerful, instant] I did not hear that. I never hear anything. [confiding] It is how I have lasted."
     }
    ],
    "steps": [
@@ -1188,7 +1250,8 @@
      "radio": [
       {
        "w": "cong",
-       "t": "Faster. No, slower, there is a camera. Wave!"
+       "t": "Faster. No, slower, there's a camera. Wave!",
+       "d": "[backseat driving] Faster. No... slower, there's a camera. [bright] WAVE!"
       }
      ]
     },
@@ -1201,11 +1264,14 @@
      "radio": [
       {
        "w": "cong",
-       "t": "Between us. Lyle Pruitt asked my office for federal money for that ballpark. I said, send the paperwork. He never did."
+       "t": "Between us. Lyle Pruitt asked my office for federal money for that ballpark. I said, send the paperwork. He never did.",
+       "d": "[lowered, confidential] Between us. Lyle Pruitt asked my office for federal money for that ballpark. I said, send the paperwork. [pause] He never did.",
+       "g": 0.6
       },
       {
        "w": "cong",
-       "t": "Men with clean deals love paperwork."
+       "t": "Men with clean deals love paperwork.",
+       "d": "[knowing, folksy] Men with clean deals love paperwork."
       }
      ]
     },
@@ -1218,11 +1284,14 @@
      "radio": [
       {
        "w": "cong",
-       "t": "You know what I admire about ribbons? They cannot be audited."
+       "t": "You know what I admire about ribbons? They cannot be audited.",
+       "d": "[musing, pleased with himself] You know what I admire about ribbons? [pause] They cannot be audited.",
+       "g": 0.5
       },
       {
        "w": "danny",
-       "t": "I'm starting to see why you last."
+       "t": "I'm starting to see how you've lasted.",
+       "d": "[dry] I'm starting to see how you've lasted."
       }
      ]
     }
@@ -1230,18 +1299,23 @@
    "outro": [
     {
      "w": "cong",
-     "t": "You never drove me. But if you had, you were excellent."
+     "t": "You never drove me. But if you had, you were excellent.",
+     "d": "[warm, shaking his hand] You never drove me. But if you had, you were excellent.",
+     "g": 0.4
     },
     {
      "w": "danny",
-     "t": "Yes sir."
+     "t": "Yes sir.",
+     "d": "[flat] Yes sir.",
+     "g": 0.5
     },
     {
      "w": "cong",
-     "t": "And son? Whatever is in those binders. Read the last page first."
+     "t": "And son? Whatever is in those binders. Read the last page first.",
+     "d": "[quiet, suddenly serious] And son? Whatever is in those binders... read the last page first."
     }
    ],
-   "news": "Congressman Whit Brannigan cut three ribbons in under six minutes today. His office is calling it a district record."
+   "news": "Congressman Whit Brannigan cut three ribbons in under six minutes today. His office is calling it a district record. No other district keeps one."
   },
   {
    "id": "c5",
@@ -1254,23 +1328,32 @@
    "intro": [
     {
      "w": "sam",
-     "t": "They fired me this morning. Pruitt bought the Ledger's building. New landlord, new priorities."
+     "t": "They fired me this morning. Pruitt bought the Ledger's building. New landlord, new priorities.",
+     "d": "[too cheerful, brittle] They fired me this morning. Pruitt bought the Ledger's building. New landlord... new priorities.",
+     "g": 0.5
     },
     {
      "w": "danny",
-     "t": "So it's over."
+     "t": "So it's over.",
+     "d": "[low] So it's over.",
+     "g": 0.3
     },
     {
      "w": "sam",
-     "t": "I still have a login. The city hung plate cameras on every road into town. Somebody ran a search on Marge's car. And on yours."
+     "t": "I still have a login. The city hung plate cameras on every road into town. Somebody ran a search on Marge's car. And on yours.",
+     "d": "[quick, hushed] I still have a login. The city hung plate cameras on every road into town. Somebody ran a search on Marge's car. [pause] And on yours.",
+     "g": 0.5
     },
     {
      "w": "danny",
-     "t": "Who?"
+     "t": "Who?",
+     "d": "[sharp] Who?",
+     "g": 0.25
     },
     {
      "w": "sam",
-     "t": "The audit log says who. It is at the service center, on paper, because nobody trusts the system that watches everybody."
+     "t": "The audit log says who. It's at the service center, on paper, because nobody trusts the system that watches everybody.",
+     "d": "[wry, fast] The audit log says who. It's at the service center, on paper, because nobody trusts the system that watches everybody."
     }
    ],
    "steps": [
@@ -1281,7 +1364,9 @@
      "done": [
       {
        "w": "dee",
-       "t": "Danny, every camera on Broadway just lit up with your plate. They are coming."
+       "t": "Danny, every camera on Broadway just lit up with your plate. They are coming.",
+       "d": "[urgent, clipped] Danny, every camera on Broadway just lit up with your plate. They are coming.",
+       "r": 1
       }
      ]
     },
@@ -1292,7 +1377,9 @@
      "done": [
       {
        "w": "dee",
-       "t": "You're clear. I don't know how. Do not tell me how."
+       "t": "You're clear. I don't know how. Do not tell me how.",
+       "d": "[exhales] You're clear. I don't know how. [quick] Do NOT tell me how.",
+       "r": 1
       }
      ]
     },
@@ -1305,27 +1392,37 @@
    "outro": [
     {
      "w": "sam",
-     "t": "The searches came from a contractor account. Pruitt Development. He is using the city's cameras like a doorbell."
+     "t": "The searches came from a contractor account. Pruitt Development. He is using the city's cameras like a doorbell.",
+     "d": "[reading, disbelieving] The searches came from a contractor account. Pruitt Development. He is using the city's cameras like a doorbell.",
+     "g": 0.5
     },
     {
      "w": "danny",
-     "t": "Can you print it?"
+     "t": "Can you print it?",
+     "d": "[low] Can you print it?",
+     "g": 0.3
     },
     {
      "w": "sam",
-     "t": "I don't have a paper anymore. I have a printer."
+     "t": "I don't have a paper anymore. I have a printer.",
+     "d": "[dry] I don't have a paper anymore. [pause] I have a printer.",
+     "g": 0.9
     },
     {
      "w": "pruitt",
      "t": "Danny Voss. Every man in this town has a number. I am calling to ask yours.",
-     "r": 1
+     "d": "[smooth, patient, on the phone] Danny Voss. Every man in this town has a number. I am calling to ask yours.",
+     "r": 1,
+     "g": 0.7
     },
     {
      "w": "danny",
-     "t": "My dad's was thirty one years. You could not afford him either."
+     "t": "My dad's was thirty one years. You couldn't afford him either.",
+     "d": "[quiet, cold] My dad's was thirty one years. You couldn't afford him either.",
+     "p": 0.4
     }
    ],
-   "news": "Questions tonight about who can see the city's license plate camera logs. The police chief says the system is working as intended."
+   "news": "Questions tonight about who can search the city's license plate cameras. The council also approved a new sales tax for public safety. The police chief says the system is working as intended."
   },
   {
    "id": "c6",
@@ -1338,27 +1435,39 @@
    "intro": [
     {
      "w": "olsen",
-     "t": "Your old man loaded pulp on this dock. He would hate what I am about to tell you."
+     "t": "Your old man loaded pulp on this dock. He would hate what I'm about to tell you.",
+     "d": "[gravelly, slow, heavy] Your old man loaded pulp on this dock. He would hate what I'm about to tell you.",
+     "g": 0.6
     },
     {
      "w": "olsen",
-     "t": "Pruitt has been paying me to move cars out through the old mill site. Tonight it is a gold coupe with a trunk that sits low."
+     "t": "Pruitt has been paying me to move cars out through the old mill site. Tonight it's a gold coupe with a trunk that sits low.",
+     "d": "[low, ashamed] Pruitt has been paying me to move cars out through the old mill site. Tonight it's a gold coupe with a trunk that sits low.",
+     "g": 0.5
     },
     {
      "w": "danny",
-     "t": "Cash."
+     "t": "Cash.",
+     "d": "[flat] Cash.",
+     "g": 0.3
     },
     {
      "w": "olsen",
-     "t": "The kind that never saw a bank. The kind that buys a vote before a meeting."
+     "t": "The kind that never saw a bank. The kind that buys a vote before a meeting.",
+     "d": "[grim] The kind that never saw a bank. The kind that buys a vote before a meeting.",
+     "g": 0.6
     },
     {
      "w": "danny",
-     "t": "Why tell me?"
+     "t": "Why tell me?",
+     "d": "[quiet] Why tell me?",
+     "g": 0.5
     },
     {
      "w": "olsen",
-     "t": "They closed the mill and I said nothing. I am done saying nothing."
+     "t": "They closed the mill and I said nothing. I'm done saying nothing.",
+     "d": "[rough, final] They closed the mill and I said nothing. [pause] I'm done saying nothing.",
+     "p": 0.3
     }
    ],
    "steps": [
@@ -1372,11 +1481,14 @@
       {
        "w": "pruitt",
        "t": "That is my car, son. Bring it back and I will forget your face.",
-       "r": 1
+       "d": "[calm, cold, on the phone] That is my car, son. Bring it back and I will forget your face.",
+       "r": 1,
+       "g": 0.5
       },
       {
        "w": "danny",
-       "t": "You already ran my plate. You know exactly who I am."
+       "t": "You already ran my plate. You know exactly who I am.",
+       "d": "[hard, driving] You already ran my plate. You know exactly who I am."
       }
      ]
     },
@@ -1390,26 +1502,35 @@
    "outro": [
     {
      "w": "marge",
-     "t": "Good lord. How much is in there?"
+     "t": "Good lord. How much is in there?",
+     "d": "[hushed, staring] Good lord. How much is in there?",
+     "g": 0.3
     },
     {
      "w": "danny",
-     "t": "Enough to keep the lights on Sundays for about a hundred years."
+     "t": "Enough to keep the lights on Sundays for about a hundred years.",
+     "d": "[dry, awed] Enough to keep the lights on Sundays for about a hundred years.",
+     "g": 0.6
     },
     {
      "w": "marge",
-     "t": "I shelved books in this building for forty years. Nobody ever brought me a trunk."
+     "t": "I shelved books in this building for forty years. Nobody ever brought me a trunk.",
+     "d": "[wry, shaken] I shelved books in this building for forty years. Nobody ever brought me a trunk.",
+     "g": 0.7
     },
     {
      "w": "marge",
-     "t": "We cannot keep it, Danny."
+     "t": "We cannot keep it, Danny.",
+     "d": "[firm, reluctant] We cannot keep it, Danny.",
+     "g": 0.4
     },
     {
      "w": "danny",
-     "t": "No. But we can bring it to the meeting and ask the mayor whose it is."
+     "t": "No. But we can bring it to the meeting and ask the mayor whose it is.",
+     "d": "[slow, deciding] No. But we can bring it to the meeting... and ask the mayor whose it is."
     }
    ],
-   "news": "Developer Lyle Pruitt reports a gold coupe stolen from the old mill site. He declined to say what was in the trunk."
+   "news": "Developer Lyle Pruitt reports a gold coupe stolen from the old mill site. Asked what was in the trunk, he said, quote, upholstery."
   },
   {
    "id": "c7",
@@ -1422,19 +1543,27 @@
    "intro": [
     {
      "w": "marge",
-     "t": "The council votes at seven. Three minutes at the microphone. That is all a citizen gets."
+     "t": "The council votes at seven. Three minutes at the microphone. That is all a citizen gets.",
+     "d": "[clipped, tense] The council votes at seven. Three minutes at the microphone. That is all a citizen gets.",
+     "g": 0.4
     },
     {
      "w": "sam",
-     "t": "I have the binders, the audit, and a trunk of cash with his name on the bands."
+     "t": "I have the binders, the audit, and a trunk of cash with his name on the bands.",
+     "d": "[fast, keyed up] I have the binders, the audit, and a trunk of cash with his name on the bands.",
+     "g": 0.3
     },
     {
      "w": "danny",
-     "t": "Then you do the talking."
+     "t": "Then you do the talking.",
+     "d": "[flat] Then you do the talking.",
+     "g": 0.3
     },
     {
      "w": "marge",
-     "t": "No. They have heard me for forty years. They have never heard you."
+     "t": "No. They have heard me for forty years. They have never heard you.",
+     "d": "[firm, quiet] No. They have heard me for forty years. [pause] They have never heard you.",
+     "p": 0.3
     }
    ],
    "steps": [
@@ -1447,7 +1576,9 @@
      "radio": [
       {
        "w": "dee",
-       "t": "The whole department is looking for you, Danny. You picked a real quiet night."
+       "t": "The whole department is looking for you, Danny. You picked a real quiet night.",
+       "d": "[deadpan, tense underneath] The whole department is looking for you, Danny. You picked a real quiet night.",
+       "r": 1
       }
      ]
     },
@@ -1456,19 +1587,26 @@
      "lines": [
       {
        "w": "hargrove",
-       "t": "You are the driver. I was born here too, son. Colby Avenue. I wanted to build one thing before I am done."
+       "t": "You are the driver. I was born here too, son. Colby Avenue. I wanted to build one thing before I'm done.",
+       "d": "[tired, sincere] You are the driver. I was born here too, son. Colby Avenue. I wanted to build one thing before I'm done.",
+       "g": 0.6
       },
       {
        "w": "danny",
-       "t": "Then build the thing we asked you for."
+       "t": "Then build the thing we asked you for.",
+       "d": "[level] Then build the thing we asked you for.",
+       "g": 0.5
       },
       {
        "w": "hargrove",
-       "t": "It is not that simple."
+       "t": "It is not that simple.",
+       "d": "[worn, automatic] It is not that simple.",
+       "g": 0.5
       },
       {
        "w": "danny",
-       "t": "It never is, until somebody says it out loud. I am about to say it out loud."
+       "t": "It never is, until somebody says it out loud. I'm about to say it out loud.",
+       "d": "[quiet, steady] It never is... until somebody says it out loud. [pause] I'm about to say it out loud."
       }
      ]
     },
@@ -1477,31 +1615,45 @@
      "lines": [
       {
        "w": "hargrove",
-       "t": "Public comment is closed."
+       "t": "Public comment is closed.",
+       "d": "[podium voice, gavel-ready] Public comment is closed.",
+       "g": 0.4
       },
       {
        "w": "danny",
-       "t": "It's six fifty eight. Danny Voss. Born on Rucker, raised on Rockefeller."
+       "t": "It's six fifty eight. Danny Voss. Born on Rucker, raised on Rockefeller.",
+       "d": "[plain, into a microphone] It's six fifty-eight. [pause] Danny Voss. Born on Rucker, raised on Rockefeller.",
+       "g": 0.6
       },
       {
        "w": "danny",
-       "t": "My dad worked the mill. When it closed, you told us there was no money. No money for the library. No money for the old buildings. No money for anything that was already ours."
+       "t": "My dad worked the mill. When it closed, you told us there was no money. No money for the library. No money for the old buildings. No money for a bench.",
+       "d": "[steady, building] My dad worked the mill. When it closed, you told us there was no money. No money for the library. No money for the old buildings. [pause] No money for a bench.",
+       "g": 0.6
       },
       {
        "w": "danny",
-       "t": "Here is the estimate you never showed us. Here is who has been running our plates. And here is a trunk of cash from the man who sells you the dirt."
+       "t": "Here is the estimate you never showed us. Here is who has been running our plates. And here is a trunk of cash from the man who sells you the dirt.",
+       "d": "[firm, setting each thing down] Here is the estimate you never showed us. Here is who has been running our plates. And here... is a trunk of cash from the man who sells you the dirt.",
+       "g": 0.8
       },
       {
        "w": "pruitt",
-       "t": "This is theater."
+       "t": "This is theater.",
+       "d": "[cool, dismissive] This is theater.",
+       "g": 0.4
       },
       {
        "w": "danny",
-       "t": "No sir. Theater is the ribbon cuttings. This is public comment."
+       "t": "No sir. Theater is the ribbon cuttings. This is public comment.",
+       "d": "[even] No sir. Theater is the ribbon cuttings. [pause] This is public comment.",
+       "g": 1.0
       },
       {
        "w": "hargrove",
-       "t": "The chair moves to table the vote."
+       "t": "The chair moves to table the vote.",
+       "d": "[quiet, defeated] The chair moves to table the vote.",
+       "p": 0.6
       }
      ]
     }
@@ -1509,15 +1661,21 @@
    "outro": [
     {
      "w": "marge",
-     "t": "Three minutes. You used two."
+     "t": "Three minutes. You used two.",
+     "d": "[dry, proud] Three minutes. You used two.",
+     "g": 0.4
     },
     {
      "w": "danny",
-     "t": "I ran out of things to say."
+     "t": "I ran out of things to say.",
+     "d": "[tired] I ran out of things to say.",
+     "g": 0.5
     },
     {
      "w": "sam",
-     "t": "No you didn't. You just said them once."
+     "t": "No you didn't. You just said them once.",
+     "d": "[warm, wry] No you didn't. You just said them once.",
+     "p": 0.2
     }
    ],
    "news": "A surprise at City Hall tonight. The council tabled the ballpark vote after public comment ran four hours. Mayor Hargrove says he looks forward to further study."
