@@ -35,7 +35,15 @@ Restrict the key to this site's referrer and to the Map Tiles API. Append `?gz=<
 
 ## Story
 
-The story is a seven-chapter screenplay (data/story.json): 114 voiced lines, dialogue scenes cut with wide, over-the-shoulder, close-up and low-angle shots, radio chatter during missions, a prologue and an epilogue. It is fiction. Every character, company and radio broadcast in them is invented and none of them depicts a real person. The city issues the story plays with (library hours, the downtown ballpark budget, historic buildings left to decay, license plate cameras) are real topics in Everett.
+The story is a nine-chapter screenplay (data/story.json) with voiced dialogue scenes, radio chatter during missions, a prologue and an epilogue. It is fiction. Every character, company and radio broadcast in it is invented and none of them depicts a real person. The city issues the story plays with are real topics in Everett: library hours, the $144 million downtown stadium and its borrowing, historic buildings left to decay, license plate cameras, the benches removed from Rucker Avenue in late 2026, and the "no sit, no lie" buffer zones.
+
+Each line in story.json can carry three optional fields that shape the delivery:
+
+- `d`: the acted version of the line for the voice model (direction tags such as `[deadpan]` and `[pause]`)
+- `p`: seconds of silence held on the speaker before the line starts (the beat before a punchline)
+- `g`: seconds of silence after the line (0.1 for a quick comeback, 0.8 or more to let a line land)
+
+Silence at the start and end of each clip is trimmed when it plays, loudness is evened out between clips, and phone and radio lines go through a small band-pass filter.
 
 ## Sketchfab models (CC BY 4.0)
 
@@ -58,7 +66,7 @@ Each model was simplified and had its textures reduced for the web.
 
 ## Audio
 
-Voice lines and sound effects were generated with ElevenLabs, using stock library voices only.
+Voice lines and sound effects were generated with ElevenLabs: voices designed for this game from text descriptions, plus one stock library voice for the radio news.
 
 ## Beyond downtown
 
