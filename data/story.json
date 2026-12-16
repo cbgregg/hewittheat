@@ -1,5 +1,5 @@
 {
- "note": "Fictional story. Every character, company, newspaper and broadcast in it is invented and none depicts a real person. The city issues it plays with (library hours, the downtown stadium budget, neglected historic buildings, license plate cameras, benches removed from Rucker Avenue, no sit no lie zones) are real topics in Everett.",
+ "note": "Fictional story. Every character, company, newspaper and broadcast in it is invented and none depicts a real person. The city is called Smokestack in the game and its street names are respelled. The city issues it plays with (library hours, the downtown stadium budget, neglected historic buildings, license plate cameras, benches removed from Rucker Avenue, no sit no lie zones) are real topics in Everett.",
  "cast": {
   "danny": {
    "n": "Danny",
@@ -76,8 +76,8 @@
   },
   {
    "w": "danny",
-   "t": "Everett doesn't do plans.",
-   "d": "[low, wry] Everett... doesn't do plans."
+   "t": "Smokestack doesn't do plans.",
+   "d": "[low, wry] Smokestack... doesn't do plans."
   }
  ],
  "epilogue": [
@@ -101,14 +101,14 @@
   },
   {
    "w": "danny",
-   "t": "The library is open Sundays. The benches are back on Rucker. Marge says I still owe for the book.",
-   "d": "[warm, dry] The library is open Sundays. The benches are back on Rucker. [pause] Marge says I still owe for the book.",
+   "t": "The library is open Sundays. The benches are back on Rukker. Marge says I still owe for the book.",
+   "d": "[warm, dry] The library is open Sundays. The benches are back on Rukker. [pause] Marge says I still owe for the book.",
    "fly": "library"
   },
   {
    "w": "marge",
-   "t": "Everett is not broke, Danny. It was spending on the wrong things.",
-   "d": "[quiet, certain] Everett is not broke, Danny. It was spending on the wrong things.",
+   "t": "Smokestack is not broke, Danny. It was spending on the wrong things.",
+   "d": "[quiet, certain] Smokestack is not broke, Danny. It was spending on the wrong things.",
    "r": 1,
    "fly": "city2"
   }
@@ -311,8 +311,8 @@
       },
       {
        "w": "pruitt",
-       "t": "Upholstery. You bring it to my storage on Rucker, and you do not open the trunk. That is the whole job.",
-       "d": "[smooth, then quietly firm] Upholstery. You bring it to my storage on Rucker, and you do NOT open the trunk. That is the whole job."
+       "t": "Upholstery. You bring it to my storage on Rukker, and you do not open the trunk. That is the whole job.",
+       "d": "[smooth, then quietly firm] Upholstery. You bring it to my storage on Rukker, and you do NOT open the trunk. That is the whole job."
       },
       {
        "w": "danny",
@@ -385,8 +385,8 @@
     },
     {
      "t": "deliver",
-     "lm": "Everett Downtown Storage",
-     "text": "Bring the sedan to Pruitt's storage on Rucker"
+     "lm": "Smokestack Downtown Storage",
+     "text": "Bring the sedan to Pruitt's storage on Rukker"
     }
    ],
    "outro": [
@@ -490,7 +490,7 @@
    "giver": "Marge",
    "who": "marge",
    "ch": "michelle",
-   "at": "Everett Public Library",
+   "at": "Smokestack Public Library",
    "reward": 400,
    "intro": [
     {
@@ -555,8 +555,8 @@
      "radio": [
       {
        "w": "dee",
-       "t": "Danny, it's Dee. City Hall, Wetmore side. And slow down. I can hear your tires from dispatch.",
-       "d": "[deadpan, close to the mic] Danny, it's Dee. City Hall, Wetmore side. And slow down. [dry] I can hear your tires from dispatch.",
+       "t": "Danny, it's Dee. City Hall, Whetmore side. And slow down. I can hear your tires from dispatch.",
+       "d": "[deadpan, close to the mic] Danny, it's Dee. City Hall, Whetmore side. And slow down. [dry] I can hear your tires from dispatch.",
        "r": 1,
        "g": 0.3
       },
@@ -875,8 +875,8 @@
       },
       {
        "w": "danny",
-       "t": "I'm here for the benches off Rucker.",
-       "d": "[level] I'm here for the benches off Rucker.",
+       "t": "I'm here for the benches off Rukker.",
+       "d": "[level] I'm here for the benches off Rukker.",
        "g": 0.5
       },
       {
@@ -1017,7 +1017,7 @@
      "p": 0.3
     }
    ],
-   "news": "Port Gardner Radio news. Four public benches removed from Rucker Avenue reappeared this afternoon, bolted down. The city says it is reviewing how the benches were removed, and separately, how they came back.",
+   "news": "Port Gardner Radio news. Four public benches removed from Rukker Avenue reappeared this afternoon, bolted down. The city says it is reviewing how the benches were removed, and separately, how they came back.",
    "post": [
     {
      "w": "hargrove",
@@ -1058,8 +1058,8 @@
    "intro": [
     {
      "w": "sam",
-     "t": "Welcome to the Everett Ledger. I am the newsroom. All of it.",
-     "d": "[fast, wry] Welcome to the Everett Ledger. I am the newsroom. [pause] All of it.",
+     "t": "Welcome to the Smokestack Ledger. I am the newsroom. All of it.",
+     "d": "[fast, wry] Welcome to the Smokestack Ledger. I am the newsroom. [pause] All of it.",
      "g": 0.4
     },
     {
@@ -1102,10 +1102,10 @@
    "steps": [
     {
      "t": "steal",
-     "lm": "Everett Station",
+     "lm": "Smokestack Station",
      "model": "lct",
      "kind": "truck",
-     "text": "Take the contractor's box truck near Everett Station",
+     "text": "Take the contractor's box truck near Smokestack Station",
      "done": [
       {
        "w": "dee",
@@ -1173,7 +1173,7 @@
      "d": "[lowered, intent] That is the story. Somebody is selling the city the dirt under home plate. [pause] Guess who owns the dirt."
     }
    ],
-   "news": "The Everett Ledger reports the ballpark estimate has reached one hundred forty four million dollars. Mayor Dale Hargrove calls the number, quote, a rough ballpark figure.",
+   "news": "The Smokestack Ledger reports the ballpark estimate has reached one hundred forty four million dollars. Mayor Dale Hargrove calls the number, quote, a rough ballpark figure.",
    "post": [
     {
      "w": "hargrove",
@@ -1243,10 +1243,10 @@
    "steps": [
     {
      "t": "go",
-     "lm": "Everett Station",
+     "lm": "Smokestack Station",
      "car": 1,
      "time": 100,
-     "text": "Drive the congressman to Everett Station (1/3)",
+     "text": "Drive the congressman to Smokestack Station (1/3)",
      "radio": [
       {
        "w": "cong",
@@ -1257,10 +1257,10 @@
     },
     {
      "t": "go",
-     "lm": "Port of Everett",
+     "lm": "Port of Smokestack",
      "car": 1,
      "time": 145,
-     "text": "Now the Port of Everett (2/3)",
+     "text": "Now the Port of Smokestack (2/3)",
      "radio": [
       {
        "w": "cong",
@@ -1364,8 +1364,8 @@
      "done": [
       {
        "w": "dee",
-       "t": "Danny, every camera on Broadway just lit up with your plate. They are coming.",
-       "d": "[urgent, clipped] Danny, every camera on Broadway just lit up with your plate. They are coming.",
+       "t": "Danny, every camera on Broadwey just lit up with your plate. They are coming.",
+       "d": "[urgent, clipped] Danny, every camera on Broadwey just lit up with your plate. They are coming.",
        "r": 1
       }
      ]
@@ -1430,7 +1430,7 @@
    "giver": "Olsen",
    "who": "olsen",
    "ch": "soldier",
-   "at": "Port of Everett",
+   "at": "Port of Smokestack",
    "reward": 1500,
    "intro": [
     {
@@ -1494,7 +1494,7 @@
     },
     {
      "t": "deliver",
-     "lm": "Everett Public Library",
+     "lm": "Smokestack Public Library",
      "heat": 3,
      "text": "Get the coupe to Marge at the library in one piece"
     }
@@ -1538,7 +1538,7 @@
    "giver": "Marge",
    "who": "marge",
    "ch": "michelle",
-   "at": "Everett Public Library",
+   "at": "Smokestack Public Library",
    "reward": 5000,
    "intro": [
     {
@@ -1587,8 +1587,8 @@
      "lines": [
       {
        "w": "hargrove",
-       "t": "You are the driver. I was born here too, son. Colby Avenue. I wanted to build one thing before I'm done.",
-       "d": "[tired, sincere] You are the driver. I was born here too, son. Colby Avenue. I wanted to build one thing before I'm done.",
+       "t": "You are the driver. I was born here too, son. Kolby Avenue. I wanted to build one thing before I'm done.",
+       "d": "[tired, sincere] You are the driver. I was born here too, son. Kolby Avenue. I wanted to build one thing before I'm done.",
        "g": 0.6
       },
       {
@@ -1621,8 +1621,8 @@
       },
       {
        "w": "danny",
-       "t": "It's six fifty eight. Danny Voss. Born on Rucker, raised on Rockefeller.",
-       "d": "[plain, into a microphone] It's six fifty-eight. [pause] Danny Voss. Born on Rucker, raised on Rockefeller.",
+       "t": "It's six fifty eight. Danny Voss. Born on Rukker, raised on Rockafeller.",
+       "d": "[plain, into a microphone] It's six fifty-eight. [pause] Danny Voss. Born on Rukker, raised on Rockafeller.",
        "g": 0.6
       },
       {

@@ -46,10 +46,10 @@ async function loadWorld(){
   const L=dist(A.x,A.y,B.x,B.y);if(c>=6&&L>=300){const dx=(B.x-A.x)/L,dy=(B.y-A.y)/L;for(let t=140;t<L-140;t+=68)for(const s of [-1,1])if(h2((A.x+t)|0,((A.y+s*7)|0))<0.34){const o=w*5-13,x=A.x+dx*t-dy*o*s,y=A.y+dy*t+dx*o*s;if(tileAt(x,y)===ROAD)SPOTS.push({x,y,a:Math.atan2(dy,dx)+(s<0?PI:0),on:false,taken:false});}}}
  for(const s of WORLD.sig)nodes[s].sig=true;
  nodes.forEach(n=>{if(n.nb.length===1&&(n.x<400||n.y<400||n.x>WW-400||n.y>WH-400))n.edge=true;});
- LM=WORLD.pois.map(p=>({n:p[0],cx:p[1],cy:p[2],t:p[3]}));LM.push({n:'Port of Everett',cx:WORLD.piers[1][0],cy:WORLD.piers[1][1],t:'lm'});
+ LM=WORLD.pois.map(p=>({n:p[0],cx:p[1],cy:p[2],t:p[3]}));LM.push({n:'Port of Smokestack',cx:WORLD.piers[1][0],cy:WORLD.piers[1][1],t:'lm'});
  for(const l of LM){l.door=nearestTile(l.cx/T,l.cy/T,ROAD,110);l.curb=nearestTile(l.cx/T,l.cy/T,WALK,110);l.ok=!!l.door&&dist(l.door.x,l.door.y,l.cx,l.cy)<1400;
   if(!l.door){const n=nodes[nearestNode(l.cx,l.cy)];l.door={x:n.x,y:n.y};}if(!l.curb)l.curb=l.door;}
- DEST=LM.filter(l=>l.ok&&l.n!=='Naval Station Everett');
+ DEST=LM.filter(l=>l.ok&&l.n!=='Naval Station Smokestack');
  STOPS=WORLD.stops.map(s=>({x:s[0],y:s[1],n:s[2]}));
  PKG=LM.filter(l=>(l.t==='park'||l.t==='hist'||l.t==='school')).slice(0,25).map((l,i)=>({x:l.curb.x+((i*37)%5-2)*14,y:l.curb.y+((i*53)%5-2)*14,i,n:l.n}));
 }
@@ -66,11 +66,11 @@ const TH=[0,1,4,9,16,25];
 const CARCOL=['#ffffff','#c9ccd1','#9a3b2f','#3d5a78','#c9b98a','#4f6b52','#34373c','#b9bcc0','#7a1f1f','#27466b'];
 let GV=[],SHOP=null,PAWN=null,HOSP=null,COPS=null;
 function initPlaces(){
- const st=lm('Everett Station'),ar=lm('Angel of the Winds Arena'),po=lm('Port of Everett');NAV=lm('Naval Station Everett');HOSP=lm('Providence Pacific Campus')||st;COPS=lm('Everett Police HQ')||st;
+ const st=lm('Smokestack Station'),ar=lm('Angel of the Winds Arena'),po=lm('Port of Smokestack');NAV=lm('Naval Station Smokestack');HOSP=lm('Providence Pacific Campus')||st;COPS=lm('Smokestack Police HQ')||st;
  GV=[{type:'courier',lm:st.n,x:st.curb.x,y:st.curb.y,cd:0},{type:'export',lm:po.n,x:po.door.x,y:po.door.y,cd:0},{type:'race',lm:ar.n,x:ar.curb.x,y:ar.curb.y,cd:0}];
  const side=(ni,nm)=>{const n=nodes[ni];let k=n.nb.find(q=>edges.get(ni*65536+q).name===nm);if(k==null)k=n.nb[0];const B=nodes[k],L=dist(n.x,n.y,B.x,B.y)||1;return{x:n.x+(B.x-n.x)/L*Math.min(L*0.6,n.r+130),y:n.y+(B.y-n.y)/L*Math.min(L*0.6,n.r+130)};};
- let s=xnode('Broadway','35th St');if(s<0)s=xnode('Broadway','34th St');if(s<0)s=nearestNode(st.cx,st.cy+3000);const sp=side(s,'35th St');SHOP={n:'Body Shop',door:sp,curb:sp};
- let w=xnode('Hewitt Ave','Maple St');if(w<0)w=xnode('Hewitt Ave','Cedar St');if(w<0)w=nearestNode(ar.cx+2000,ar.cy);const wp=side(w,'Maple St'),wc=nearestTile(wp.x/T,wp.y/T,WALK,30)||wp;PAWN={n:'Guns & Ammo',door:wp,curb:wc};
+ let s=xnode('Broadwey','35th St');if(s<0)s=xnode('Broadwey','34th St');if(s<0)s=nearestNode(st.cx,st.cy+3000);const sp=side(s,'35th St');SHOP={n:'Body Shop',door:sp,curb:sp};
+ let w=xnode('Hewett Ave','Mapel St');if(w<0)w=xnode('Hewett Ave','Ceder St');if(w<0)w=nearestNode(ar.cx+2000,ar.cy);const wp=side(w,'Mapel St'),wc=nearestTile(wp.x/T,wp.y/T,WALK,30)||wp;PAWN={n:'Guns & Ammo',door:wp,curb:wc};
  const face=(x,y,gv)=>Math.atan2(gv.y-y,gv.x-x);
  CONTACTS=[{nm:'Dee - dispatch',who:'dee',ch:'hh_dee',gv:GV[0],hi:'Got a rush job if you can keep it under the limit. Kidding.'},{nm:'Olsen - dock boss',who:'olsen',ch:'hh_olsen',gv:GV[1],hi:'I buy clean cars. Scratch it and the price drops.'},{nm:'Tink - race promoter',who:'tink',ch:'hh_ped_m2',gv:GV[2],hi:'Bring wheels. Seven lights, one clock.'}].map((c,i)=>{const x=c.gv.x+34,y=c.gv.y+(i-1)*8;return Object.assign(c,{x,y,a:face(x,y,c.gv),kind:'civ',col:'#ccc',said:0});});
  try{pkgGot=JSON.parse(localStorage.getItem('everett_pk')||'{}')||{};}catch(e){pkgGot={};}
@@ -167,7 +167,7 @@ function scare(x,y,r){for(const p of peds)if(!p.dead&&p.kind==='civ'&&dist(p.x,p
 function hurt(d){if(P.dead||CUT)return;P.hp-=d;P.flash=0.25;if(P.hp<=0)die(false);}
 function die(b){if(P.dead||CUT)return;P.dead=3;P.bust=b;P.hp=Math.max(0,P.hp);if(P.car){P.car.drv=null;P.car=null;}big={t:b?'BUSTED':'WASTED',c:b?'#3d7be0':'#c0392b',time:3};sfx('fail');if(b)vo(pick(['cop','cop2'])+'_bust');if(M)endMission(false,b?'Mission failed':'Mission failed');}
 function respawn(){const l=P.bust?COPS:HOSP;P.x=l.curb.x;P.y=l.curb.y;P.hp=100;P.dead=0;pts=0;stars=0;cool=0;P.money=Math.floor(P.money*0.9);if(P.bust)P.ammo=0;
- cars=cars.filter(c=>c.kind!=='cop'||c.keep);peds=peds.filter(p=>p.kind!=='cop');say(P.bust?'Released from Everett PD. They kept your ammo.':'Patched up at Providence. Bill: 10%.',4);save();}
+ cars=cars.filter(c=>c.kind!=='cop'||c.keep);peds=peds.filter(p=>p.kind!=='cop');say(P.bust?'Released from Smokestack PD. They kept your ammo.':'Patched up at Providence. Bill: 10%.',4);save();}
 function explode(c){c.dead=true;c.fire=0;c.drv=null;c.ai=null;c.col='#222';sfx('boom',c.x,c.y);fx.push({k:'boom',x:c.x,y:c.y,t:0.7});shake=12;
  if(P.car===c){P.car=null;P.hp=0;die(false);}else if(dist(c.x,c.y,P.x,P.y)<85)hurt(P.car?0:60);
  for(const p of peds)if(dist(p.x,p.y,c.x,c.y)<80)killPed(p,false);
@@ -201,8 +201,8 @@ function useBtn(){
  if(c.drv==='ai'||c.drv==='cop'){const p=makePed(P.x,P.y,c.drv==='cop'?'cop':'civ');if(p.kind==='civ'){p.st='flee';p.t=8;bark(p,pick(['Hey, that is my car!','Are you kidding me?!','Somebody stop him!']));}crime(c.drv==='cop'?4:1);}
  else if(c.kind==='cop')crime(2);
  sfx('door');if(c.spot){c.spot.taken=true;c.spot=null;}c.drv='player';c.ai=null;c.park=false;c.sir=false;c.direct=false;P.car=c;
- if(c.kind==='taxi')say('Taxi: fares come to you. Stay in the cab.',3);else if(c.kind==='bus')say('Everett Transit: drive the route for fares.',3);
- if(M&&M.type==='export'&&M.car===c&&M.stage===0){M.stage=1;const l=lm('Port of Everett');M.tx=l.door.x;M.ty=l.door.y;M.text='Get it to the Port of Everett in one piece';crime(1);}
+ if(c.kind==='taxi')say('Taxi: fares come to you. Stay in the cab.',3);else if(c.kind==='bus')say('Smokestack Transit: drive the route for fares.',3);
+ if(M&&M.type==='export'&&M.car===c&&M.stage===0){M.stage=1;const l=lm('Port of Smokestack');M.tx=l.door.x;M.ty=l.door.y;M.text='Get it to the Port of Smokestack in one piece';crime(1);}
 }
 function nearCar(){let b=null,bd=48;for(const c of cars){if(c.dead)continue;const d=dist(c.x,c.y,P.x,P.y);if(d<bd){bd=d;b=c;}}return b;}
 
@@ -266,7 +266,7 @@ function pickCam(...fs){for(const f of fs)if(f&&camOK(f))return f;return fs[fs.l
 function shotWide(a,b,sg){sg=sg||1;const d=Math.atan2(b.y-a.y,b.x-a.x),L=Math.max(24,dist(a.x,a.y,b.x,b.y));return t=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,sl=-L*0.2+t*1.5,r=(L*1.05+26)*Math.abs(sg),k=Math.sign(sg),gy=Hg(mx,my);return[mx-Math.sin(d)*r*k+Math.cos(d)*sl,gy+15,my+Math.cos(d)*r*k+Math.sin(d)*sl,mx,gy+12.8,my,38];};}
 function shotOTS(l,sp,side){const d=Math.atan2(sp.y-l.y,sp.x-l.x);return t=>{const hl=headH(l),hs=headH(sp);return[l.x-Math.cos(d)*9.5-Math.sin(d)*5.6*side,Hg(l.x,l.y)+hl+1.6,l.y-Math.sin(d)*9.5+Math.cos(d)*5.6*side,sp.x,Hg(sp.x,sp.y)+hs-0.9,sp.y,30-Math.min(2,t*0.25)];};}
 function shotCU(sp,o,side,low){const d=Math.atan2(o.y-sp.y,o.x-sp.x);return t=>{const b=low?12.5:14.5-Math.min(1.8,t*0.24),gy=Hg(sp.x,sp.y),h=headH(sp);return[sp.x+Math.cos(d)*b-Math.sin(d)*4.6*side,gy+(low?h-8.5:h+0.1),sp.y+Math.sin(d)*b+Math.cos(d)*4.6*side,sp.x,gy+(low?h+0.3:h-0.6),sp.y,low?37:25];};}
-function flyShot(l,key){const L=n=>lm(n)||{cx:WW/2,cy:WH/2},po=L('Port of Everett'),li=L('Everett Public Library'),st=L('Everett Station'),ha=L('City Hall'),f=l.fly;
+function flyShot(l,key){const L=n=>lm(n)||{cx:WW/2,cy:WH/2},po=L('Port of Smokestack'),li=L('Smokestack Public Library'),st=L('Smokestack Station'),ha=L('City Hall'),f=l.fly;
  const cam=f==='port'?SH.orbit(po.cx,po.cy,950,430,2.2,0.05,40):f==='library'?SH.orbit(li.cx,li.cy,330,150,0.4,0.09,30):f==='station'?SH.orbit(st.cx,st.cy,430,190,3.6,0.07,30):f==='hall'?SH.orbit(ha.cx,ha.cy,390,180,1.2,0.08,40):f==='city2'?SH.fly(WW*0.2,WH*0.52,300,WW*0.62,WH*0.5,210,WW*0.9,WH*0.5,60,13):SH.orbit(WW/2,WH/2,2300,820,0.3,0.035,80);
  const cs=CAST[l.w]||{};return{cam,vo:key,who:(cs.n||'')+(l.r||l.fly?' (V.O.)':''),col:cs.c,text:l.t};}
 function mkActor(w,x,y,a){const cs=CAST[w]||{};return{x,y,a,fa:a,kind:'civ',ch:cs.ch||'rpm',look:cs.look,col:'#ccc',who:'st',cw:w,said:Infinity,hi:null,actor:1};}
@@ -329,7 +329,7 @@ function startStoryMode(fresh){if(MODE==='free'&&storyOwn){P.own=storyOwn.own;P.
    const o=mkActor('olsen',g.x-13,g.y+7,g.a);o.actor=0;CONTACTS.push(o);g.wave=1;o.wave=2;PRE={g,o,seen:false,done:false};
    if(!PRE_L){PRE_L=new THREE.PointLight(0xffd9a0,0,620,1.7);scene.add(PRE_L);}PRE_L.position.set(g.x-6,Hg(g.x,g.y)+62,g.y+3);PRE_L.intensity=11000;PRE_L.visible=true;}}
  if(ST===0&&STORY.length&&!NOCUT){const O=(r,h,a0,w,lh)=>SH.orbit(()=>P.x,()=>P.y,r,h,a0,w,lh),CS=[O(110,44,P.a+2.3,0.035,12),O(24,15.5,P.a+0.45,0.03,15.2),O(48,8,P.a-0.8,-0.04,13),O(30,17,P.a+0.25,0.02,15.5),O(170,80,P.a+1.3,0.03,10)];
-  const sh=PRO.map((l,k)=>({cam:CS[k%CS.length],vo:'pro_'+k,who:'Danny (V.O.)',col:(CAST.danny||{}).c,text:l.t}));sh.push({cam:O(70,24,P.a+PI,0.25,12),d:3.4,title:'HEWITT HEAT',sub:'CHAPTER 1 · '+STORY[0].title});setTimeout(()=>ambOne('door_heavy',0.8),1600);playCut(sh,()=>say('Your bike is at the kerb. Ride west on Hewitt and go home.',8));}
+  const sh=PRO.map((l,k)=>({cam:CS[k%CS.length],vo:'pro_'+k,who:'Danny (V.O.)',col:(CAST.danny||{}).c,text:l.t}));sh.push({cam:O(70,24,P.a+PI,0.25,12),d:3.4,title:'HEWITT HEAT',sub:'CHAPTER 1 · '+STORY[0].title});setTimeout(()=>ambOne('door_heavy',0.8),1600);playCut(sh,()=>say('Your bike is at the kerb. Ride west on Hewett and go home.',8));}
  else if(ST<STORY.length){big={t:'CHAPTER '+(ST+1)+': '+STORY[ST].title,c:'#40e0ff',time:3};say('Follow the blue STORY marker to '+STORY[ST].at+'.',6);}else say('Story complete. Downtown and the county are yours.',5);}
 let PRE=null,PRE_L=null;
 function preTick(){if(PRE_L&&(!PRE||PRE.done||MODE!=='story'||ST!==0))PRE_L.visible=false;if(!PRE||PRE.done||CUT||M||MODE!=='story'||ST!==0)return;const g=PRE.g,o=PRE.o,ch=STORY[0],d=dist(P.x,P.y,g.x,g.y),mx=(g.x+o.x)/2,my=(g.y+o.y)/2,a=Math.atan2(P.y-my,P.x-mx);
@@ -356,7 +356,7 @@ function missionStep(dt){
  if(!M&&P.car&&!P.dead&&autoCd<=0){
   if(P.car.kind==='taxi'){const c=STOPS.filter(s=>{const d=dist(s.x,s.y,P.x,P.y);return d>700&&d<5000;});if(c.length){const s=pick(c);M={type:'cab',stage:0,tx:s.x,ty:s.y,time:0,reward:0,text:'Taxi: pick up the fare at '+s.n};sfx('pick');}}
   else if(P.car.kind==='bus'){const r=[];let cur={x:P.x,y:P.y};for(let i=0;i<6;i++){let b=null,bd=1e9;for(const s of STOPS){if(r.includes(s))continue;const d=dist(s.x,s.y,cur.x,cur.y);if(d>450&&d<bd){bd=d;b=s;}}if(!b)break;r.push(b);cur=b;}
-   if(r.length){M={type:'bus',stage:0,stops:r,i:0,tx:r[0].x,ty:r[0].y,time:0,reward:200,text:'Everett Transit: next stop '+r[0].n+' (1/'+r.length+')'};sfx('pick');}}
+   if(r.length){M={type:'bus',stage:0,stops:r,i:0,tx:r[0].x,ty:r[0].y,time:0,reward:200,text:'Smokestack Transit: next stop '+r[0].n+' (1/'+r.length+')'};sfx('pick');}}
   autoCd=2;}
  if(!M)return;
  if((M.type==='cab'&&(!P.car||P.car.kind!=='taxi'))||(M.type==='bus'&&(!P.car||P.car.kind!=='bus'))){M=null;autoCd=5;say('Shift ended',2);return;}
@@ -366,9 +366,9 @@ function missionStep(dt){
  const d=dist(P.x,P.y,M.tx,M.ty),slow=P.car&&Math.abs(P.car.v)<50;
  if(M.type==='courier'){if(d<70)endMission(true);}
  else if(M.type==='race'){if(d<170&&P.car){M.i++;sfx('pick');if(M.i>=M.cps.length)endMission(true);else{M.tx=M.cps[M.i].x;M.ty=M.cps[M.i].y;M.text='Street race: checkpoint '+(M.i+1)+'/'+M.cps.length;}}}
- else if(M.type==='bus'){if(d<120&&slow){M.i++;P.money+=30;sfx('pick');say('Fares +$30',1.5);if(M.i>=M.stops.length)endMission(true);else{const s=M.stops[M.i];M.tx=s.x;M.ty=s.y;M.text='Everett Transit: next stop '+s.n+' ('+(M.i+1)+'/'+M.stops.length+')';}}}
+ else if(M.type==='bus'){if(d<120&&slow){M.i++;P.money+=30;sfx('pick');say('Fares +$30',1.5);if(M.i>=M.stops.length)endMission(true);else{const s=M.stops[M.i];M.tx=s.x;M.ty=s.y;M.text='Smokestack Transit: next stop '+s.n+' ('+(M.i+1)+'/'+M.stops.length+')';}}}
  else if(M.type==='cab'){if(d<100&&slow){if(M.stage===0){const dst=randLM(''),dd=dist(P.x,P.y,dst.door.x,dst.door.y);M.stage=1;M.tx=dst.door.x;M.ty=dst.door.y;M.time=dd/170+28;M.reward=r10(60+dd*0.045);M.text='Fare wants '+dst.n+' — step on it';sfx('door');vo(pick(['m2','f2'])+'_fare2');}else endMission(true);}}
- else if(M.type==='export'){if(P.car!==M.car){M.tx=M.car.x;M.ty=M.car.y;}else{const l=lm('Port of Everett');M.tx=l.door.x;M.ty=l.door.y;if(d<110&&slow){M.reward=r10(250+Math.max(0,M.car.hp)*4.5);const c=M.car;useBtn();c.gone=true;endMission(true);}}}
+ else if(M.type==='export'){if(P.car!==M.car){M.tx=M.car.x;M.ty=M.car.y;}else{const l=lm('Port of Smokestack');M.tx=l.door.x;M.ty=l.door.y;if(d<110&&slow){M.reward=r10(250+Math.max(0,M.car.hp)*4.5);const c=M.car;useBtn();c.gone=true;endMission(true);}}}
 }
 
 /* ---------- INPUT ---------- */
@@ -462,7 +462,7 @@ function update(dt){
    if(dpp>(stars>=2?100:8))moveEnt(p,Math.cos(p.a)*58*dt,Math.sin(p.a)*58*dt,5);
    p.cd-=dt;
    if(stars>=2&&dpp<480&&p.cd<=0&&los(p.x,p.y,P.x,P.y)){p.cd=rand(0.8,1.4);sfx('shot',p.x,p.y,'pistol');fx.push({k:'tr',x1:p.x,y1:p.y,x2:P.x+rand(-8,8),y2:P.y+rand(-8,8),t:.08});if(Math.random()<0.5){if(P.car)P.car.hp-=6;else hurt(8);}}
-   if(Math.random()<dt*0.25)bark(p,pick(['Everett PD! Stop!','Hands where I can see them!','Suspect on foot!']));
+   if(Math.random()<dt*0.25)bark(p,pick(['Stop!','Hands where I can see them!','Suspect on foot!']));
    if(stars===1&&dpp<18&&(!P.car||Math.abs(P.car.v)<25))die(true);
    continue;}
   if(p.st==='wait'){p.t-=dt;if(p.t<=0){p.st='walk';p.t=0;}if(dpp<13&&!P.car&&bumpCd<=0){bumpCd=2.5;bark(p,pick(['Bus is late again.','You waiting on the 7?','Nice day for it.']));}continue;}
@@ -481,7 +481,7 @@ function update(dt){
  if(np<(LOW?16:30))spawnPed();
  // wanted
  let ns=0;while(ns<5&&pts>=TH[ns+1])ns++;stars=ns;dispCd-=dt;scrCd-=dt;if(ns>pStars&&dispCd<=0){vo('disp_s'+ns,null,null,1.2);dispCd=6;}pStars=ns;
- if(NAV&&!P.dead&&P.y<NAV.cy+2600&&P.x<NAV.cx+2600&&tileAt(P.x,P.y)===CONC&&dist(P.x,P.y,NAV.cx,NAV.cy)<3000){if(pts<9){pts=9;say('RESTRICTED: Naval Station Everett',3);}cool=0;}
+ if(NAV&&!P.dead&&P.y<NAV.cy+2600&&P.x<NAV.cx+2600&&tileAt(P.x,P.y)===CONC&&dist(P.x,P.y,NAV.cx,NAV.cy)<3000){if(pts<9){pts=9;say('RESTRICTED: Naval Station Smokestack',3);}cool=0;}
  if(stars>0){
   let near=false;for(const c of cars)if(c.drv==='cop'&&dist(c.x,c.y,P.x,P.y)<950){near=true;break;}
   if(!near)for(const p of peds)if(p.kind==='cop'&&!p.dead&&dist(p.x,p.y,P.x,P.y)<700){near=true;break;}
@@ -503,7 +503,7 @@ function update(dt){
  // hidden packages
  if(!P.dead&&!P.car)for(const p of PKG)if(!pkgGot[p.i]&&Math.abs(p.x-P.x)<24&&Math.abs(p.y-P.y)<24){pkgGot[p.i]=1;const n=Object.keys(pkgGot).length;P.money+=100;sfx('win');big={t:'PACKAGE '+n+'/'+PKG.length,c:'#40e0ff',time:2};if(n===PKG.length){P.money+=5000;say('All packages found: +$5000',5);}try{localStorage.setItem('everett_pk',JSON.stringify(pkgGot));}catch(e){}save();}
  // street name + curbside parked cars near the player
- strT-=dt;if(strT<=0){strT=0.4;STREET=OOB(P.x,P.y)?nearPlace():streetAt(P.x,P.y)||(tileAt(P.x,P.y)===PARK?'Park':tileAt(P.x,P.y)===CONC?'Waterfront':'Everett');}
+ strT-=dt;if(strT<=0){strT=0.4;STREET=OOB(P.x,P.y)?nearPlace():streetAt(P.x,P.y)||(tileAt(P.x,P.y)===PARK?'Park':tileAt(P.x,P.y)===CONC?'Waterfront':'Smokestack');}
  spotT-=dt;if(spotT<=0){spotT=0.5;streamSpots(false);}
  // camera: free look from the right stick / mouse / right-side drag; it drifts back behind you after a moment
  if(P.car&&lookT>0.35){const c=P.car;yaw+=adiff(c.a+(c.v<-25?PI:0)+(c.st||0)*0.16,yaw)*Math.min(1,dt*(3.0+Math.abs(c.v)/80));}
@@ -536,7 +536,7 @@ function voTrim(b){let t=TRIM.get(b);if(!t){const e=envOf(b),n=e.length;let i0=0
  t={lead:Math.max(0,i0/30-0.04),end:Math.min(b.duration,(i1+1)/30+0.1),g:clamp(0.115/rms,0.7,1.7)};TRIM.set(b,t);}return t;}
 function vo(k,x,y,vol,phone){const b=SND['v_'+k],ok=b&&AC&&b.getChannelData,tr=ok?voTrim(b):null;VOX=ok?{t:AC.currentTime-tr.lead,e:envOf(b)}:null;return play('v_'+k,(vol==null?1.15:vol)*(tr?tr.g:1),x,y,null,tr?tr.lead:0,phone?'phone':null);}
 function loopG(k){if(LP[k])return LP[k];const b=SND[k];if(!b)return null;const s=AC.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0.04;s.loopEnd=b.duration-0.07;const g=AC.createGain();g.gain.value=0;s.connect(g);g.connect(MG);s.start();return LP[k]=g;}
-const BK={'He has a gun!':'gun','Run!':'run','Call 911!':'911','Get down!':'down','Hey, that is my car!':'mycar','Are you kidding me?!':'kid','Somebody stop him!':'stophim','Bus is late again.':'bus','You waiting on the 7?':'seven','Nice day for it.':'nice','Watch it!':'watch','Hey!':'hey','Excuse you.':'excuse','Easy, man.':'easy','Everett PD! Stop!':'stop','Hands where I can see them!':'hands','Suspect on foot!':'foot'};
+const BK={'He has a gun!':'gun','Run!':'run','Call 911!':'911','Get down!':'down','Hey, that is my car!':'mycar','Are you kidding me?!':'kid','Somebody stop him!':'stophim','Bus is late again.':'bus','You waiting on the 7?':'seven','Nice day for it.':'nice','Watch it!':'watch','Hey!':'hey','Excuse you.':'excuse','Easy, man.':'easy','Stop!':'stop','Hands where I can see them!':'hands','Suspect on foot!':'foot'};
 function barkVo(p,t){if(p.who){if(t===p.hi)vo(p.who+'_hi',p.x,p.y,1.6);return;}const k=BK[t];if(!k)return;const w=p.kind==='cop'?(p.vw||(p.vw=Math.random()<0.5?'cop':'cop2')):(p.vw||(p.vw=(p.ch==='michelle'||p.ch==='woman'||/ped_w|marge|dee/.test(p.ch))?pick(['f1','f2']):pick(['m1','m2'])));vo(w+'_'+k,p.x,p.y,1.5);}
 function noise(dur,freq,vol,type){const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type=type||'lowpass';f.frequency.value=freq;const gn=AC.createGain(),t=AC.currentTime;gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(0.001,t+dur);s.connect(f);f.connect(gn);gn.connect(MG);s.start(t,Math.random()*0.5,dur+0.05);}
 function tone(f1,f2,dur,vol,type,delay){const o=AC.createOscillator(),gn=AC.createGain(),t=AC.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(gn);gn.connect(MG);o.start(t);o.stop(t+dur+0.05);}
@@ -1038,7 +1038,7 @@ function hud(){
  if(AIM&&!P.car){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;const cx_=W/2,cy_=H*0.45;g.beginPath();g.moveTo(cx_-11,cy_);g.lineTo(cx_-4,cy_);g.moveTo(cx_+4,cy_);g.lineTo(cx_+11,cy_);g.moveTo(cx_,cy_-11);g.lineTo(cx_,cy_-4);g.moveTo(cx_,cy_+4);g.lineTo(cx_,cy_+11);g.stroke();}
  g.font='22px system-ui,sans-serif';for(let i=0;i<5;i++){const on=i<stars;if(!on&&!stars)continue;ot('\u2605',rx-i*22,108,on?((cool>4&&Math.floor(time*4)%2)?'#6a5a1a':'#ffd23f'):'#2a2a2a');}
  // location
- const loc=STREET||'Everett';
+ const loc=STREET||'Smokestack';
  if(loc!==hud.loc){hud.loc=loc;hud.until=time+4;}
  if(time<hud.until){g.globalAlpha=clamp(hud.until-time,0,1);g.textAlign='center';g.textBaseline='bottom';g.font=F(20);ot(loc,W/2,H-14,'#d9c9a0');g.globalAlpha=1;}
  // mission
@@ -1064,7 +1064,7 @@ function buildBig(){if(bigmap)return bigmap;bigmap=document.createElement('canva
 
 /* ---------- BOOT ---------- */
 function reset(){cars=[];peds=[];fx=[];picks=[];stains=[];pts=0;stars=0;M=null;for(const s of SPOTS){s.on=false;s.taken=false;}
- const s=lm('Everett Station');P.x=s.curb.x+T*5;P.y=s.curb.y;if(solidAt(P.x,P.y)){P.x=s.door.x;P.y=s.door.y;}P.hp=100;P.car=null;P.dead=0;cam.x=P.x;cam.y=P.y;yaw=PI;
+ const s=lm('Smokestack Station');P.x=s.curb.x+T*5;P.y=s.curb.y;if(solidAt(P.x,P.y)){P.x=s.door.x;P.y=s.door.y;}P.hp=100;P.car=null;P.dead=0;cam.x=P.x;cam.y=P.y;yaw=PI;
  streamSpots(true);for(let i=0;i<(LOW?12:22);i++)spawnTraffic(i===3?'taxi':i===7?'bus':'civ',true);for(let i=0;i<(LOW?10:22);i++)spawnPed(true);}
 function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;hc.width=W*DPR;hc.height=H*DPR;ren.setPixelRatio(Math.min(window.devicePixelRatio||1,LOW?1.25:2));ren.setSize(W,H,false);cam3.aspect=W/H;cam3.fov=W<H?66:56;cam3.updateProjectionMatrix();}
 let last=0;
@@ -1114,7 +1114,7 @@ async function boot(){
  if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dl=d;if(d)pb.style.display='';}).catch(()=>{});
  else{dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();}};pb.style.display='';}
  pb.addEventListener('click',async()=>{if(!dl||!window.jspdf){ps.textContent='PDF export is not available in this view.';return;}
-  try{const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'letter'});doc.setFontSize(16);doc.text('Downtown Everett - game map (City of Everett GIS data, 2022 aerial)',36,40);const b=buildBig();doc.addImage(b.toDataURL('image/jpeg',0.92),'JPEG',36,56,720,720*b.height/b.width);
+  try{const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'letter'});doc.setFontSize(16);doc.text('Downtown Smokestack - game map (City of Everett GIS data, 2022 aerial)',36,40);const b=buildBig();doc.addImage(b.toDataURL('image/jpeg',0.92),'JPEG',36,56,720,720*b.height/b.width);
    await dl.save({filename:'downtown-everett-map.pdf',data:doc.output('blob')});ps.textContent='Saved.';}catch(e){ps.textContent=e&&e.code==='declined'?'':'Could not save the PDF here.';}});
  requestAnimationFrame(frame);
 }

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer-when-downgrade">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Hewitt Heat — Downtown Everett</title>
+<title>Hewitt Heat — Downtown Smokestack</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#101418;font-family:system-ui,-apple-system,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #c,#h{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -59,8 +59,8 @@ body.cine .btn,body.cine #mapb,body.menu .btn,body.menu #mapb{display:none!impor
 <tr><td>Keyboard</td><td>WASD &middot; mouse look (click to lock) &middot; Shift sprint &middot; Space jump/handbrake &middot; left click fire &middot; right click aim &middot; E enter &middot; Q weapon &middot; C look back &middot; M map</td></tr>
 <tr><td>Touch</td><td>Left side moves, right side turns the camera &middot; buttons for the rest</td></tr>
 <tr><td>Story</td><td>Nine chapters. Follow the blue STORY marker. Tap once to move a scene along, twice to skip it. Characters are fictional.</td></tr>
-<tr><td>Jobs</td><td>Courier at Everett Station &middot; car export at the Port &middot; street race at the Arena &middot; steal a taxi or bus for shifts</td></tr>
-<tr><td>Also</td><td>25 hidden packages &middot; body shop on Broadway &middot; Guns &amp; Ammo on Hewitt &middot; heal at Providence</td></tr>
+<tr><td>Jobs</td><td>Courier at Smokestack Station &middot; car export at the Port &middot; street race at the Arena &middot; steal a taxi or bus for shifts</td></tr>
+<tr><td>Also</td><td>25 hidden packages &middot; body shop on Broadwey &middot; Guns &amp; Ammo on Hewett &middot; heal at Providence</td></tr>
 </table>
 <button class="mb" id="ctrlx">BACK</button>
 </div>
@@ -69,7 +69,7 @@ body.cine .btn,body.cine #mapb,body.menu .btn,body.menu #mapb{display:none!impor
 <div class="bar"><button id="resume">Resume</button><button id="pdf" style="display:none">Save as PDF</button><button id="snd">Sound: on</button><button id="tomenu">Main menu</button><button id="newgame">New game</button><span id="pdfmsg"></span></div>
 <div class="leg">Red = you &middot; Yellow = jobs &middot; Pink = race &middot; Orange = body shop &middot; Green = ammo &middot; Cyan = packages &middot; <span id="pkc"></span></div>
 <div class="bar" style="padding-top:0"><input id="gkey" placeholder="Google Map Tiles API key" autocomplete="off" style="padding:9px;border-radius:8px;border:1px solid #556;background:#111820;color:#fff;font-size:13px;width:230px"><button id="gon">Use Google 3D</button><button id="goff">Off</button><span id="gmsg" style="font-size:12px;color:#9fc3d9;align-self:center"></span></div>
-<div class="bar" style="padding-top:0"><select id="trav" style="padding:9px;border-radius:8px;border:1px solid #556;background:#111820;color:#fff;font-size:13px;max-width:230px"><option value="">Travel in Snohomish County…</option><option value="__home">Downtown Everett (home)</option></select><button id="travgo">Go</button><span style="font-size:12px;color:#9fc3d9;align-self:center">Needs Google 3D on. Or just drive off the edge of the map.</span></div>
+<div class="bar" style="padding-top:0"><select id="trav" style="padding:9px;border-radius:8px;border:1px solid #556;background:#111820;color:#fff;font-size:13px;max-width:230px"><option value="">Travel in Snohomish County…</option><option value="__home">Downtown Smokestack (home)</option></select><button id="travgo">Go</button><span style="font-size:12px;color:#9fc3d9;align-self:center">Needs Google 3D on. Or just drive off the edge of the map.</span></div>
 <div id="mapwrap"><canvas id="cmap" style="display:none;width:100%;max-width:1100px;margin:0 auto 12px"></canvas><canvas id="mapc"></canvas></div>
 </div>
 <script>window.EV_NOAIR=1</script>

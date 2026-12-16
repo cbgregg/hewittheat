@@ -45,6 +45,12 @@ Each line in story.json can carry three optional fields that shape the delivery:
 
 Silence at the start and end of each clip is trimmed when it plays, loudness is evened out between clips, and phone and radio lines go through a small band-pass filter.
 
+## Fictional names
+
+The map is real downtown Everett, but the game calls the city Smokestack and respells every named street (Hewitt Ave is Hewett Ave, Colby is Kolby, Rucker is Rukker, and so on; numbered streets keep their numbers). Places named after the city follow along: Smokestack Station, Smokestack Public Library, the Port of Smokestack. The spellings were chosen to sound the same, so the recorded dialogue still matches.
+
+`tools/rename_city.py` holds the whole list and applies it to the map data, the screenplay, the page and the game code. Run it again after anything that rebuilds `data/world.json` from the GIS layers. Data credits keep the real name, because that is where the map data comes from.
+
 ## Sketchfab models (CC BY 4.0)
 
 Each model was simplified and had its textures reduced for the web.
