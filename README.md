@@ -250,3 +250,11 @@ At the end, Danny is placed right beside his motorcycle with a YOUR BIKE marker 
 ## Camera look
 
 Cutscenes get a shallow depth of field focused on whoever the camera is looking at (stronger for close shots). Outdoors, a faint lens flare follows the sun when it's in view and not blocked. Bright lights throw a soft horizontal streak. The grade is a little warmer in the highlights and cooler in the shadows, with more saturation and stronger bloom. Phones skip the flare and streaks.
+
+## Characters, faces and the FBX viewer engine
+
+The cast is rigged with the FBX Animation Viewer's auto-rig: its 70-bone skeleton, its motion-capture idle, walk and run, and extra gestures (look around, nod, shake head, shrug, wave, laugh, angry, sad) for cutscenes. `js/vrig.js` carries the viewer's face rig into the game: soft pads that move the brows, cheeks, lips and jaw, drawn eyes with blinks and lids, and dual-quaternion skinning. Faces blink and glance on their own, look at whoever they are talking to, part their lips with the loudness of the voice line, and take a mood from the line's direction (amused, angry, sad, tired, worried, smug, surprised). The fitted face points for each character are in `data/vrig.json`.
+
+## Dev portal
+
+The editors (cutscene timeline, audio repair, face points and the rig studio) are kept private and are not part of this repository. They live in a `dev/` folder on your own computer, which git ignores. The game only reads what they save: `data/cuts.json`, `data/vrig.json`, the voice packs and the models.

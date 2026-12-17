@@ -257,7 +257,7 @@ export function vrMake(THREE,D,lowEnd){
   let EU=null;if(E&&!D.realEyes&&!(D.eyeFlags&&D.eyeFlags.leave)){EU={eyeC:{value:[V3(E.eyeC[0]),V3(E.eyeC[1])]},eyeR:{value:V3(E.eyeR)},eyeLidUV:{value:[V2(E.eyeLidUV[0]),V2(E.eyeLidUV[1])]},eyeBasis:{value:new THREE.Matrix3().fromArray(E.eyeBasis||[1,0,0,0,1,0,0,0,1])},
     eyeLid:{value:new THREE.Vector4()},eyeGaze:{value:new THREE.Vector4()},eyeTint:{value:V4(E.eyeTint)},eyeIris:{value:E.eyeIris},eyeIrisC:{value:[V3(E.eyeIrisC[0]),V3(E.eyeIrisC[1])]},eyeScl:{value:V3(E.eyeScl)},eyePop:{value:V2(E.eyePop)},eyeOpt:{value:V4(E.eyeOpt)},faceFix:{value:V4(E.faceFix)}};}
   const fl=D.eyeFlags||{};
-  return {hfix:D.hfix||0,NF,FU,EU,fine:(D.fine||[]).filter(f=>f.k<NF),H:D.faceRig.H,conf:D.faceRig.conf??1,smileCal:D.smileCal,restExpr:D.restExpr,teethRest:D.teethRest,teethLock:D.teethLock,fl,mrNames:D.mouthRig,MR:null,st:{next:1+Math.random()*4,t0:-9,gx:0,gy:0,sx:0,sy:0,ease:{}},gain:1};}
+  return {hfix:D.hfix||0,NF,FU,EU,fine:(D.fine||[]).filter(f=>f.k<NF),H:D.faceRig.H,conf:D.faceRig.conf??1,off:!!D.off,smileCal:D.smileCal,restExpr:D.restExpr,teethRest:D.teethRest,teethLock:D.teethLock,fl,mrNames:D.mouthRig,MR:null,st:{next:1+Math.random()*4,t0:-9,gx:0,gy:0,sx:0,sy:0,ease:{}},gain:D.gain||1};}
 
 // The material gets the viewer's face, eye and dual-quaternion skinning code. One compiled program per pad count is shared by every character.
 export function vrPatch(mat,R,dqs){
