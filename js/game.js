@@ -503,7 +503,7 @@ function update(dt){
  // hidden packages
  if(!P.dead&&!P.car)for(const p of PKG)if(!pkgGot[p.i]&&Math.abs(p.x-P.x)<24&&Math.abs(p.y-P.y)<24){pkgGot[p.i]=1;const n=Object.keys(pkgGot).length;P.money+=100;sfx('win');big={t:'PACKAGE '+n+'/'+PKG.length,c:'#40e0ff',time:2};if(n===PKG.length){P.money+=5000;say('All packages found: +$5000',5);}try{localStorage.setItem('everett_pk',JSON.stringify(pkgGot));}catch(e){}save();}
  // street name + curbside parked cars near the player
- strT-=dt;if(strT<=0){strT=0.4;STREET=OOB(P.x,P.y)?nearPlace():streetAt(P.x,P.y)||(tileAt(P.x,P.y)===PARK?'Park':tileAt(P.x,P.y)===CONC?'Waterfront':'Smokestack');}
+ strT-=dt;if(strT<=0){strT=0.4;STREET=OOB(P.x,P.y)?nearPlace():streetAt(P.x,P.y)||(tileAt(P.x,P.y)===PARK?'Park':tileAt(P.x,P.y)===CONC?'Waterfront':'Smokestack City');}
  spotT-=dt;if(spotT<=0){spotT=0.5;streamSpots(false);}
  // camera: free look from the right stick / mouse / right-side drag; it drifts back behind you after a moment
  if(P.car&&lookT>0.35){const c=P.car;yaw+=adiff(c.a+(c.v<-25?PI:0)+(c.st||0)*0.16,yaw)*Math.min(1,dt*(3.0+Math.abs(c.v)/80));}
@@ -1177,7 +1177,7 @@ function hud(){
  if(AIM&&!P.car){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;const cx_=W/2,cy_=H*0.45;g.beginPath();g.moveTo(cx_-11,cy_);g.lineTo(cx_-4,cy_);g.moveTo(cx_+4,cy_);g.lineTo(cx_+11,cy_);g.moveTo(cx_,cy_-11);g.lineTo(cx_,cy_-4);g.moveTo(cx_,cy_+4);g.lineTo(cx_,cy_+11);g.stroke();}
  g.font='22px system-ui,sans-serif';for(let i=0;i<5;i++){const on=i<stars;if(!on&&!stars)continue;ot('\u2605',rx-i*22,108,on?((cool>4&&Math.floor(time*4)%2)?'#6a5a1a':'#ffd23f'):'#2a2a2a');}
  // location
- const loc=STREET||'Smokestack';
+ const loc=STREET||'Smokestack City';
  if(loc!==hud.loc){hud.loc=loc;hud.until=time+4;}
  if(time<hud.until){g.globalAlpha=clamp(hud.until-time,0,1);g.textAlign='center';g.textBaseline='bottom';g.font=F(20);ot(loc,W/2,H-14,'#d9c9a0');g.globalAlpha=1;}
  // mission
@@ -1253,7 +1253,7 @@ async function boot(){
  if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dl=d;if(d)pb.style.display='';}).catch(()=>{});
  else{dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();}};pb.style.display='';}
  pb.addEventListener('click',async()=>{if(!dl||!window.jspdf){ps.textContent='PDF export is not available in this view.';return;}
-  try{const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'letter'});doc.setFontSize(16);doc.text('Downtown Smokestack - game map (City of Everett GIS data, 2022 aerial)',36,40);const b=buildBig();doc.addImage(b.toDataURL('image/jpeg',0.92),'JPEG',36,56,720,720*b.height/b.width);
+  try{const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'letter'});doc.setFontSize(16);doc.text('Downtown Smokestack City - game map (City of Everett GIS data, 2022 aerial)',36,40);const b=buildBig();doc.addImage(b.toDataURL('image/jpeg',0.92),'JPEG',36,56,720,720*b.height/b.width);
    await dl.save({filename:'downtown-everett-map.pdf',data:doc.output('blob')});ps.textContent='Saved.';}catch(e){ps.textContent=e&&e.code==='declined'?'':'Could not save the PDF here.';}});
  requestAnimationFrame(frame);
 }

@@ -1,5 +1,5 @@
 {
- "note": "Fictional story. Every character, company, newspaper and broadcast in it is invented and none depicts a real person. The city is called Smokestack in the game and its street names are respelled. The city issues it plays with (library hours, the downtown stadium budget, neglected historic buildings, license plate cameras, benches removed from Rucker Avenue, no sit no lie zones) are real topics in Everett.",
+ "note": "Fictional story. Every character, company, newspaper and broadcast in it is invented and none depicts a real person. The city is called Smokestack City in the game and its street names are respelled. The city issues it plays with (library hours, the downtown stadium budget, neglected historic buildings, license plate cameras, benches removed from Rucker Avenue, no sit no lie zones) are real topics in Everett.",
  "cast": {
   "danny": {
    "n": "Danny",
@@ -76,8 +76,8 @@
   },
   {
    "w": "danny",
-   "t": "Smokestack doesn't do plans.",
-   "d": "[low, wry] Smokestack... doesn't do plans."
+   "t": "Smokestack City doesn't do plans.",
+   "d": "[low, wry] Smokestack City... doesn't do plans."
   }
  ],
  "epilogue": [
@@ -107,8 +107,8 @@
   },
   {
    "w": "marge",
-   "t": "Smokestack is not broke, Danny. It was spending on the wrong things.",
-   "d": "[quiet, certain] Smokestack is not broke, Danny. It was spending on the wrong things.",
+   "t": "Smokestack City is not broke, Danny. It was spending on the wrong things.",
+   "d": "[quiet, certain] Smokestack City is not broke, Danny. It was spending on the wrong things.",
    "r": 1,
    "fly": "city2"
   }

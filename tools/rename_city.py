@@ -5,6 +5,8 @@ are left alone on purpose, because they say where the map data really comes from
 import json, re, sys
 
 CITY = ('Everett', 'Smokestack')
+# where a name stands for the city itself it is the full 'Smokestack City'; institutions keep the short form
+CITY_FULL = {'Downtown Smokestack': 'Downtown Smokestack City'}
 # whole street names; numbered streets stay as they are
 STREETS = {
  'Pigeon Creek Rd':'Pidgeon Creek Rd','Grand Ave':'Grande Ave','E Grand Ave':'E Grande Ave','Hoyt Ave':'Hoyte Ave','Wetmore Ave':'Whetmore Ave',
@@ -34,6 +36,7 @@ def R(s):
         if k in s: s = s.replace(k, '\x00%d\x00' % i); hold[i] = k
     s = _full.sub(lambda m: STREETS[m.group(1)], s)
     s = _word.sub(lambda m: WORDS[m.group(1)], s)
+    for a, b in CITY_FULL.items(): s = re.sub(re.escape(a) + r'(?! City)', b, s)
     for i, k in hold.items(): s = s.replace('\x00%d\x00' % i, k)
     return s
 
@@ -52,6 +55,10 @@ def main():
     n = 0
     w = json.load(open('data/world.json'))
     w['names'] = [R(x) for x in w['names']]
+    c = json.load(open('data/county.json'))
+    for p in c['places']:
+        if p[0] == CITY[1]: p[0] = CITY[1] + ' City'
+    json.dump(c, open('data/county.json', 'w'), separators=(',', ':'))
     for p in w['pois']: p[0] = R(p[0])
     for s in w['stops']: s[2] = stop(s[2])
     json.dump(w, open('data/world.json', 'w'), separators=(',', ':'))
