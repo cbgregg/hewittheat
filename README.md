@@ -58,6 +58,14 @@ Silence at the start and end of each clip is trimmed when it plays, loudness is 
 
 `tools/ground_textures.py` makes the tileable asphalt (aggregate, a patch, sealed cracks), sidewalk concrete with 1.6 m slab joints, and its bump map.
 
+## I-420 (Interstate 5)
+
+Interstate 5 runs along the east side of the map as I-420, an elevated freeway. `tools/freeway.py` traces it from the GIS road mask and the county I-5 line and adds it to `data/world.json` as one chain of class-1 edges, so traffic drives it and the HUD names it. It also marks those map tiles as road and renames the freeway on the county map.
+
+In the game (`initFreeway`, `buildFreeway` in js/game.js) the deck sits about 8.5 m above the highest ground under it, smoothed, and slopes down to street level within 1 km of each map edge, which is where you get on and off. The deck has Jersey barriers on both edges and in the median, piers every 30 m, three lanes each way with paint, Interstate 420 shields and two overhead signs.
+
+Anything that gets onto the deck at a ramp end, or AI traffic driving the freeway, stays on it (`deckY`), and the barriers keep it there. Streets, cars and people underneath stay on the ground.
+
 ## Fictional names
 
 The map is real downtown Everett, but the game calls the city Smokestack City and respells every named street (Hewitt Ave is Hewett Ave, Colby is Kolby, Rucker is Rukker, and so on; numbered streets keep their numbers). Places named after the city use the short form, as real ones do: Smokestack Station, Smokestack Public Library, the Port of Smokestack, the Smokestack Ledger. The spellings were chosen to sound the same, so the recorded dialogue still matches.
