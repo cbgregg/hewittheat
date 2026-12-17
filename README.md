@@ -62,7 +62,7 @@ Silence at the start and end of each clip is trimmed when it plays, loudness is 
 
 Interstate 5 runs along the east side of the map as I-420, an elevated freeway. `tools/freeway.py` traces it from the GIS road mask and the county I-5 line and adds it to `data/world.json` as one chain of class-1 edges, so traffic drives it and the HUD names it. It also marks those map tiles as road and renames the freeway on the county map.
 
-In the game (`initFreeway`, `buildFreeway` in js/game.js) the deck sits about 8.5 m above the highest ground under it, smoothed, and slopes down to street level within 1 km of each map edge, which is where you get on and off. The deck has Jersey barriers on both edges and in the median, piers every 30 m, three lanes each way with paint, Interstate 420 shields and two overhead signs.
+In the game (`initFreeway`, `buildFreeway` in js/game.js) the deck sits about 8.5 m above the highest ground under it, smoothed, and slopes down to street level within 1 km of each map edge, which is where you get on and off. The deck has Jersey barriers on both edges and in the median, piers every 30 m, three lanes each way with paint, and WSDOT-style signs: overhead guide signs over each direction's own lanes (NORTH Bellingham, SOUTH Seattle), NORTH/SOUTH route markers with the wide three-digit Interstate 420 shield on the right-hand barrier, and distance signs (Marysville 4, Mount Vernon 31, Vancouver BC 112; Seattle 26). Traffic keeps right: southbound on the west roadway, northbound on the east.
 
 Anything that gets onto the deck at a ramp end, or AI traffic driving the freeway, stays on it (`deckY`), and the barriers keep it there. Streets, cars and people underneath stay on the ground.
 

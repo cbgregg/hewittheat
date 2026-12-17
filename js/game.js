@@ -793,31 +793,46 @@ function buildFreeway(){if(!FW)return;const{pts,hw}=FW,V3=(x,y,z)=>new THREE.Vec
  const line=(o,w,col,dash)=>{for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(dash&&Math.floor(a.s/40)%3!==0)continue;const A0=L(i,o-w/2),A1=L(i,o+w/2),B0=L(i+1,o-w/2),B1=L(i+1,o+w/2);quad(pb,[A0[0],a.h+0.35,A0[1]],[B0[0],b.h+0.35,B0[1]],[B1[0],b.h+0.35,B1[1]],[A1[0],a.h+0.35,A1[1]],col);}};
  const ln=(hw-20)/3;for(const sd of [-1,1]){line(sd*9,1.6,Y_,false);line(sd*(9+ln),1.5,W_,true);line(sd*(9+2*ln),1.5,W_,true);line(sd*(hw-11),1.6,W_,false);}
  const pm=new THREE.Mesh(geoOf(pb),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.6,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6,side:THREE.DoubleSide}));pm.receiveShadow=true;scene.add(pm);
- // the Interstate shield
- const shield=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),S_=w/128;
-  const path=(m)=>{x.beginPath();x.moveTo(64*S_,(6+m)*S_);x.quadraticCurveTo(96*S_,(2+m)*S_,(122-m)*S_,(12+m)*S_);x.quadraticCurveTo((126-m)*S_,74*S_,64*S_,(122-m)*S_);x.quadraticCurveTo((2+m)*S_,74*S_,(6+m)*S_,(12+m)*S_);x.quadraticCurveTo(32*S_,(2+m)*S_,64*S_,(6+m)*S_);x.closePath();};
-  path(0);x.fillStyle='#fff';x.fill();path(6);x.fillStyle='#1d3f8f';x.fill();x.save();path(6);x.clip();x.fillStyle='#c8102e';x.fillRect(0,0,w,36*S_);x.restore();
-  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold '+(13*S_)+'px Arial,sans-serif';x.fillText('INTERSTATE',64*S_,24*S_);x.font='bold '+(48*S_)+'px Arial,sans-serif';x.fillText('420',64*S_,74*S_);return c;};
- const shT=new THREE.CanvasTexture(shield(256,256));shT.colorSpace=THREE.SRGBColorSpace;shT.anisotropy=8;
- const shM=[],postM=[];for(let i=30;i<pts.length-30;i+=46){const q=pts[i];for(const sd of [-1,1]){const j=sd<0?i:i+23;if(j>=pts.length-30)continue;const r=pts[j],x=r.x-r.ty*sd*(hw+3),y=r.y+r.tx*sd*(hw+3);
-  // northbound traffic (left side, heading -t) sees signs facing +t; southbound sees -t
-  const nx=sd<0?r.tx:-r.tx,ny=sd<0?r.ty:-r.ty;Q.setFromAxisAngle(UP,Math.atan2(nx,ny));shM.push(M4().compose(V3(x,r.h+38,y),Q,ONE));postM.push(M4().makeTranslation(x,r.h,y));}}
- {const g=new THREE.PlaneGeometry(14,14);inst(g,new THREE.MeshStandardMaterial({map:shT,transparent:true,alphaTest:0.5,roughness:0.5,side:THREE.DoubleSide}),shM,false);
-  const pg=new THREE.CylinderGeometry(0.7,0.7,32,6);pg.translate(0,16,0);inst(pg,new THREE.MeshStandardMaterial({color:0x3a3c3e,roughness:0.6}),postM,true);}
- // two overhead guide signs across the deck
- const guide=(dir,place)=>{const c=document.createElement('canvas');c.width=768;c.height=384;const x=c.getContext('2d');x.fillStyle='#0b6b3a';x.fillRect(0,0,768,384);x.strokeStyle='#fff';x.lineWidth=8;x.strokeRect(10,10,748,364);
-  x.drawImage(shield(160,160),40,40);x.fillStyle='#fff';x.textBaseline='middle';x.font='bold 64px Arial,sans-serif';x.fillText(dir,230,120);x.font='bold 72px Arial,sans-serif';x.fillText(place,60,280);x.font='bold 40px Arial,sans-serif';x.fillText('Smokestack City',62,340);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
- const steel=new THREE.MeshStandardMaterial({color:0x8d9295,roughness:0.5,metalness:0.4});
- for(const [fi,dir,place,sd] of [[0.34,'NORTH','Marysville',-1],[0.68,'SOUTH','Seattle',1]]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const a=-Math.atan2(q.ty,q.tx),G=new THREE.Group();G.position.set(q.x,q.h,q.y);G.rotation.y=a;
-  // posts at both deck edges, a truss beam across, and the panel over the lanes of its direction
-  for(const z of [-(hw-3),hw-3]){const p=new THREE.Mesh(new THREE.BoxGeometry(2.2,62,2.2),steel);p.position.set(0,31,z);p.castShadow=true;G.add(p);}
-  for(const y of [56,62]){const b=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,hw*2-4),steel);b.position.set(0,y,0);b.castShadow=true;G.add(b);}
-  const pnl=new THREE.Mesh(new THREE.PlaneGeometry(56,28),new THREE.MeshStandardMaterial({map:guide(dir,place),roughness:0.5}));
-  // the panel's face points at oncoming traffic: northbound comes from +t, southbound from -t (local +x is +t)
-  pnl.rotation.y=sd<0?PI/2:-PI/2;pnl.position.set(sd<0?1.4:-1.4,58,sd*hw*0.5*-1);pnl.castShadow=true;G.add(pnl);
-  const bk=new THREE.Mesh(new THREE.PlaneGeometry(56,28),new THREE.MeshStandardMaterial({color:0x7a7f83,roughness:0.6}));bk.rotation.y=sd<0?-PI/2:PI/2;bk.position.set(sd<0?1.2:-1.2,58,sd*hw*0.5*-1);G.add(bk);
-  scene.add(G);}}
+ // ---------- freeway signs, WSDOT style. Traffic keeps right: southbound (+t) on the +lateral side, northbound (-t) on the other.
+ // Every sign is built in a frame whose +z faces the drivers it is for and whose +x points to their right-hand shoulder.
+ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;},tex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+ const FONT='"Arial Narrow","Roboto Condensed",Arial,sans-serif';
+ const rr=(x,X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();};
+ const fit=(x,t,px,maxW)=>{let f=px;x.font='bold '+f+'px '+FONT;while(x.measureText(t).width>maxW&&f>20){f-=2;x.font='bold '+f+'px '+FONT;}};
+ // three-digit Interstate shield (the wide version), W wide and 0.8W tall
+ const shieldAt=(x,X,Y,W)=>{x.save();x.translate(X,Y);x.scale(W/160,W*0.8/128);
+  const path=m=>{x.beginPath();x.moveTo(80,6+m);x.quadraticCurveTo(118,m,156-m,10+m);x.quadraticCurveTo(160-m,84,80,126-m);x.quadraticCurveTo(m,84,4+m,10+m);x.quadraticCurveTo(42,m,80,6+m);x.closePath();};
+  path(0);x.fillStyle='#fff';x.fill();path(5);x.fillStyle='#003f87';x.fill();x.save();path(5);x.clip();x.fillStyle='#af1e2d';x.fillRect(0,0,160,37);x.fillStyle='#fff';x.fillRect(0,37,160,4);x.restore();
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 17px '+FONT;x.fillText('INTERSTATE',80,23);x.font='bold 62px '+FONT;x.fillText('420',80,82);x.restore();};
+ // a sign panel: printed face toward +z, plain galvanized back in the same outline
+ const backOf=c=>{const b=mk(c.width,c.height),x=b.getContext('2d');x.drawImage(c,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#8e9397';x.fillRect(0,0,b.width,b.height);return b;};
+ const panel=(c,W,H)=>{const P_=new THREE.Group(),f=new THREE.Mesh(new THREE.PlaneGeometry(W,H),(t=>new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:0.35,alphaTest:0.5,roughness:0.45}))(tex(c)));f.position.z=0.2;f.castShadow=true;P_.add(f);
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:tex(backOf(c)),alphaTest:0.5,roughness:0.6,metalness:0.3}));b.rotation.y=PI;b.position.z=-0.2;P_.add(b);return P_;};
+ const steel=new THREE.MeshStandardMaterial({color:0xb4b9bc,roughness:0.5,metalness:0.35}),sbox=(w,h,d,x,y,z,G)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),steel);m.position.set(x,y,z);m.castShadow=true;G.add(m);return m;};
+ // frame at deck point i for one direction ('N' travels -t, 'S' travels +t)
+ const frame=(i,dir)=>{const q=pts[i],nx=dir==='N'?q.tx:-q.tx,ny=dir==='N'?q.ty:-q.ty,G=new THREE.Group();G.position.set(q.x,q.h,q.y);G.rotation.y=Math.atan2(nx,ny);scene.add(G);return G;};
+ const card=d=>d==='N'?'NORTH':'SOUTH';
+ // reassurance markers: cardinal plaque over the shield, on the right-hand barrier, after each ramp and every ~1.8 km
+ const reC=d=>{const c=mk(256,320),x=c.getContext('2d');rr(x,2,2,252,92,10);x.fillStyle='#fff';x.fill();x.lineWidth=5;x.strokeStyle='#111';rr(x,9,9,238,78,7);x.stroke();x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';fit(x,card(d),62,220);x.fillText(card(d),128,50);shieldAt(x,0,110,256);return c;};
+ const reN=reC('N'),reS=reC('S');
+ for(let i=30;i<pts.length-30;i+=46)for(const d of ['N','S']){const j=d==='N'?i+23:i;if(j>=pts.length-30)continue;const G=frame(j,d);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,30,6),steel);p.position.set(hw-1,15,-0.8);p.castShadow=true;G.add(p);
+  const s=panel(d==='N'?reN:reS,12,15);s.position.set(hw-1,27,0);G.add(s);}
+ // overhead guide sign on a truss across the deck, over the lanes it is for
+ const guideC=(d,city)=>{const c=mk(768,384),x=c.getContext('2d');rr(x,0,0,768,384,30);x.fillStyle='#00693c';x.fill();x.lineWidth=7;x.strokeStyle='#fff';rr(x,11,11,746,362,22);x.stroke();
+  shieldAt(x,176,34,160);x.fillStyle='#fff';x.textBaseline='middle';x.textAlign='left';x.font='bold 80px '+FONT;x.fillText(card(d),362,98);
+  x.textAlign='center';fit(x,city,104,680);x.fillText(city,384,268);return c;};
+ for(const [fi,d,city] of [[0.62,'N','Bellingham'],[0.38,'S','Seattle']]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const G=frame(i,d);
+  for(const x of [-(hw-1.5),hw-1.5])sbox(2.4,86,2.4,x,43,-1.6,G);
+  for(const y of [62,80])sbox(2*hw,2,2,0,y,-1.6,G);for(let x=-hw+12;x<hw;x+=18)sbox(0.7,18,0.7,x,71,-1.6,G);
+  const s=panel(guideC(d,city),58,29);s.position.set(hw*0.5,71,0);G.add(s);}
+ // distance sign on a cantilever from the right-hand barrier, over the shoulder
+ const distC=rows=>{const H=70+rows.length*86,c=mk(640,H),x=c.getContext('2d');rr(x,0,0,640,H,28);x.fillStyle='#00693c';x.fill();x.lineWidth=7;x.strokeStyle='#fff';rr(x,11,11,618,H-22,20);x.stroke();
+  x.fillStyle='#fff';x.textBaseline='middle';rows.forEach(([n,m],k)=>{const y=78+k*86;x.textAlign='right';x.font='bold 66px '+FONT;x.fillText(m,596,y);x.textAlign='left';fit(x,n,66,430);x.fillText(n,44,y);});return c;};
+ for(const [fi,d,rows] of [[0.45,'N',[['Marysville','4'],['Mount Vernon','31'],['Vancouver BC','112']]],[0.55,'S',[['Seattle','26']]]]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const G=frame(i,d);
+  const c=distC(rows),W=40,H=W*c.height/c.width;sbox(2.4,84,2.4,hw-1.5,42,-1.6,G);sbox(48,1.8,1.8,hw-24,80,-1.6,G);sbox(48,1.8,1.8,hw-24,64-H/2+14,-1.6,G);
+  const s=panel(c,W,H);s.position.set(hw-24,80-H/2-1,0);G.add(s);}
+}
 function buildStatic(){
  const n0=scene.children.length;buildStatic2();for(let i=n0;i<scene.children.length;i++)if(!scene.children[i].isSprite)STATIC.push(scene.children[i]);}
 function buildStatic2(){
