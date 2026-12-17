@@ -822,14 +822,14 @@ function buildFreeway(){if(!FW)return;const{pts,hw}=FW,V3=(x,y,z)=>new THREE.Vec
  const guideC=(d,city)=>{const c=mk(768,384),x=c.getContext('2d');rr(x,0,0,768,384,30);x.fillStyle='#00693c';x.fill();x.lineWidth=7;x.strokeStyle='#fff';rr(x,11,11,746,362,22);x.stroke();
   shieldAt(x,176,34,160);x.fillStyle='#fff';x.textBaseline='middle';x.textAlign='left';x.font='bold 80px '+FONT;x.fillText(card(d),362,98);
   x.textAlign='center';fit(x,city,104,680);x.fillText(city,384,268);return c;};
- for(const [fi,d,city] of [[0.62,'N','Bellingham'],[0.38,'S','Seattle']]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const G=frame(i,d);
+ for(const [fi,d,city] of [[0.62,'N','Bellingham'],[0.38,'S','Emerald City']]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const G=frame(i,d);
   for(const x of [-(hw-1.5),hw-1.5])sbox(2.4,86,2.4,x,43,-1.6,G);
   for(const y of [62,80])sbox(2*hw,2,2,0,y,-1.6,G);for(let x=-hw+12;x<hw;x+=18)sbox(0.7,18,0.7,x,71,-1.6,G);
   const s=panel(guideC(d,city),58,29);s.position.set(hw*0.5,71,0);G.add(s);}
  // distance sign on a cantilever from the right-hand barrier, over the shoulder
  const distC=rows=>{const H=70+rows.length*86,c=mk(640,H),x=c.getContext('2d');rr(x,0,0,640,H,28);x.fillStyle='#00693c';x.fill();x.lineWidth=7;x.strokeStyle='#fff';rr(x,11,11,618,H-22,20);x.stroke();
   x.fillStyle='#fff';x.textBaseline='middle';rows.forEach(([n,m],k)=>{const y=78+k*86;x.textAlign='right';x.font='bold 66px '+FONT;x.fillText(m,596,y);x.textAlign='left';fit(x,n,66,430);x.fillText(n,44,y);});return c;};
- for(const [fi,d,rows] of [[0.45,'N',[['Marysville','4'],['Mount Vernon','31'],['Vancouver BC','112']]],[0.55,'S',[['Seattle','26']]]]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const G=frame(i,d);
+ for(const [fi,d,rows] of [[0.45,'N',[['Marysville','4'],['Mount Vernon','31'],['Vancouver BC','112']]],[0.55,'S',[['Emerald City','26']]]]){const i=Math.round(pts.length*fi),q=pts[i];if(q.h-q.g0<20)continue;const G=frame(i,d);
   const c=distC(rows),W=40,H=W*c.height/c.width;sbox(2.4,84,2.4,hw-1.5,42,-1.6,G);sbox(48,1.8,1.8,hw-24,80,-1.6,G);sbox(48,1.8,1.8,hw-24,64-H/2+14,-1.6,G);
   const s=panel(c,W,H);s.position.set(hw-24,80-H/2-1,0);G.add(s);}
 }
