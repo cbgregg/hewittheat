@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Face rig check</title>
+<script type="importmap">{"imports":{"three":"../lib/three/build/three.module.min.js","three/addons/":"../lib/three/examples/jsm/"}}</script></head>
+<body style="margin:0;background:#888"><canvas id="c" width="300" height="300"></canvas>
+<script type="module">
+// Renders one cast member's face, straight on, with a chosen expression, so the face rig can be checked without playing the game.
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {vrMake,vrPatch,vrLife,vrApply} from '../js/vrig.js';
+const ren=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});ren.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x666666,2.2));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(0.5,2,3);sc.add(dl);
+const cam=new THREE.PerspectiveCamera(22,1,0.01,10);let VR=null,cur=null;
+window.show=async(k,expr,hole)=>{if(!VR)VR=await (await fetch('../data/vrig.json?'+Date.now())).json();if(cur)sc.remove(cur.root);
+  const t=(await (await fetch('../models/'+k+'.b64.txt?'+Date.now())).text()).trim(),bin=Uint8Array.from(atob(t),ch=>ch.charCodeAt(0));
+  const g=await new GLTFLoader().parseAsync(bin.buffer,'');const root=g.scene;sc.add(root);const R=vrMake(THREE,VR[k],false);R.hole=!!hole;let head=null;
+  root.traverse(q=>{if(q.isSkinnedMesh&&q.material.map){q.material=q.material.clone();vrPatch(q.material,R,true);}if(q.name==='mixamorigHead')head=q;});
+  const f=n=>root.getObjectByName(n),MN=R.mrNames;if(MN){R.MR={root:f(MN.root),jaw:f(MN.jaw),tongue:f(MN.tongue),cav:f(MN.cav)};if(MN.tongueBase)R.MR.tongueBase=new THREE.Vector3().fromArray(MN.tongueBase);if(MN.cavBase)R.MR.cavBase=new THREE.Vector3().fromArray(MN.cavBase);}
+  const mx=new THREE.AnimationMixer(root),cl=g.animations.find(a=>a.name==='Idle');if(cl){mx.clipAction(cl).play();mx.update(0.01);}
+  root.updateMatrixWorld(true);if(R.hfix){const pw=head.parent.getWorldQuaternion(new THREE.Quaternion()),dw=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),R.hfix*Math.PI/180);head.quaternion.premultiply(pw.clone().invert().multiply(dw).multiply(pw));root.updateMatrixWorld(true);}const hp=head.getWorldPosition(new THREE.Vector3());cam.position.set(hp.x,hp.y+0.06,hp.z+0.75);cam.lookAt(hp.x,hp.y+0.05,hp.z);
+  const o=expr==='talk'?{talk:0.55,mood:'neutral'}:{talk:0,mood:expr};R.st.next=1e9;let tt=0;for(let i=0;i<40;i++){tt+=0.033;const v=vrLife(R,tt,0.033,o);vrApply(R,v,head);}
+  ren.render(sc,cam);cur={root};return c.toDataURL('image/jpeg',0.85);};
+window.ready=1;
+</script></body></html>

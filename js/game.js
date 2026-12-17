@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
+import {vrMake,vrPatch,vrLife,vrApply,vrMoodOf} from './vrig.js';
 /* Downtown Everett built from City of Everett GIS data: street centerlines, building footprints, 2 ft contours, parks, bus stops, 2022 aerial imagery. 10 units = 1 m, one tile = 2 m. */
-const PI=Math.PI,T=20,DV='?v=1125m';
+const PI=Math.PI,T=20,DV='?v=1217r';
 let MW=0,MH=0,WW=0,WH=0,map=new Uint8Array(1),HMAP=null,gw=0,gh=0,GS=80,WORLD=null;
 const WATER=0,GRASS=1,ROAD=2,WALK=3,BLDG=4,PARK=5,CONC=6,HOUSE=7;
 const SOL=[1,0,0,0,1,0,0,0];
@@ -360,7 +361,7 @@ function jsTex(ch){const f={hh_danny:'tex/danny_jumpsuit.jpg',hh_ped_m2:'tex/inm
 
 // ---- poses, layered on top of the walk/idle clips. Directions are in the actor's frame: forward, to its right, up.
 function jPose(e,B,dt){const s=e.ps,A=e.a,fx=Math.cos(A),fz=Math.sin(A),sx=-fz,sz=fx,D=(f,sd,up)=>_ad.set(fx*f+sx*sd,up,fz*f+sz*sd).normalize(),
- aB=(b,c,d,k)=>{if(B[b]&&B[c]&&k>0.002)aimBone(B[b],B[c],d,Math.min(1,k));},LR=[['Left',-1],['Right',1]];
+ NEW=!!B.Spine2,AL=NEW?{Spine02:'Spine',Spine01:'Spine1',Spine:'Spine2',neck:'Neck'}:{},nb=n=>AL[n]||n,aB=(b,c,d,k)=>{b=nb(b);c=nb(c);if(B[b]&&B[c]&&k>0.002)aimBone(B[b],B[c],d,Math.min(1,k));},LR=[['Left',-1],['Right',1]];
  if(s.sit>0.002){const k=s.sit;for(const [S,g] of LR){aB(S+'UpLeg',S+'Leg',D(1,g*0.13,-0.06),k);aB(S+'Leg',S+'Foot',D(0.16,g*0.03,-1),k);aB(S+'Foot',S+'ToeBase',D(1,g*0.1,-0.25),k);}}
  const lean=(s.slump||0)*(s.sit||0)+(s.lean||0);
  if(lean>0.002){aB('Spine02','Spine01',D(0.55*lean,0,1),1);aB('Spine01','Spine',D(0.35*lean,0,1),1);aB('Spine','neck',D(0.3*lean,0,1),1);}
@@ -1152,7 +1153,8 @@ function prepVehicle(key,gltf){const sp=VSPEC[key],o=gltf.scene;o.updateMatrixWo
  o.position.set(-c.x,-b.min.y,-c.z);const Rg=new THREE.Group();Rg.add(o);Rg.rotation.y=sp.ry;const k=sp.l/Math.max(s.x,s.z);Rg.scale.setScalar(k);const G=new THREE.Group();G.add(Rg);sp.w=Math.min(s.x,s.z)*k;sp.h=s.y*k;
  o.traverse(m=>{if(!m.isMesh)return;m.castShadow=true;m.receiveShadow=true;if(m.material.isMeshBasicMaterial){const q=m.material;m.material=new THREE.MeshStandardMaterial({map:q.map,color:q.color,side:q.side,transparent:q.transparent,opacity:q.opacity,alphaTest:q.alphaTest,roughness:0.5,metalness:0});m.material.name=q.name;}
   m.material.side=THREE.FrontSide;if(m.material.map)m.material.map.anisotropy=4;});sp.tpl=G;}
-async function loadAssets(onp){const jobs=Object.keys(CH).filter(k=>!CH[k].late).map(k=>[CH[k].f,g=>{CH[k].scene=g.scene;CH[k].clips=g.animations;}]);
+let VRD=null;const _vq=new THREE.Quaternion();
+async function loadAssets(onp){try{VRD=await (await fetch('data/vrig.json'+DV)).json();}catch(e){VRD=null;}const jobs=Object.keys(CH).filter(k=>!CH[k].late).map(k=>[CH[k].f,g=>{CH[k].scene=g.scene;CH[k].clips=g.animations;}]);
  for(const k in VSPEC)jobs.push([VSPEC[k].f,g=>prepVehicle(k,g)]);for(const k in GUN)jobs.push([GUN[k].f,g=>prepGun(k,g)]);let done=0;const tot=jobs.length+2;
  const w=loadWorld().then(()=>onp(++done,tot));
  await Promise.all([w,...jobs.map(([n,fn])=>loadGLB(n).then(fn).catch(e=>console.warn('model unavailable, using procedural:',n,e)).then(()=>onp(++done,tot)))]);
@@ -1195,7 +1197,7 @@ function prepChars(){const S=CH.soldier;if(!S.scene)return;const hp=o=>{let h=nu
  const sq=hp(S.scene),by=n=>THREE.AnimationClip.findByName(S.clips,n);S.anim={Idle:by('Idle'),Walk:by('Walk'),Run:by('Run')};
  for(const k of ['rpm','man','woman']){const c=CH[k];if(!c.scene||(c.anim&&c.anim.Idle))continue;const tq=hp(c.scene);c.anim={};for(const n of ['Idle','Walk','Run'])c.anim[n]=retarget(S.anim[n],c,tq,sq);}
  if(CH.cesium.scene&&CH.cesium.clips[0])CH.cesium.anim={Walk:CH.cesium.clips[0]};
- for(const k in CH){const c=CH[k];if(!c.my||!c.scene||!c.clips||c.anim)continue;const W=c.clips.find(a=>/walk/i.test(a.name)),R=c.clips.find(a=>/run/i.test(a.name));if(W)c.anim={Walk:W,Run:R||W,Idle:avgClip(W)};}}
+ for(const k in CH){const c=CH[k];if(!c.my||!c.scene||!c.clips||c.anim)continue;const W=c.clips.find(a=>/^walk/i.test(a.name))||c.clips.find(a=>/walk/i.test(a.name)),R=c.clips.find(a=>/^run/i.test(a.name))||c.clips.find(a=>/run/i.test(a.name)),I=c.clips.find(a=>/^idle$/i.test(a.name));if(W){c.anim={Walk:W,Run:R||W,Idle:I||avgClip(W)};c.ex={};for(const a of c.clips)c.ex[a.name]=a;}}}
 /* story cast and spare models load when first needed; a pedestrian stands in until the real one arrives */
 function want(k){const c=CH[k];if(!c||c.scene||c.ld)return;c.ld=1;loadGLB(c.f).then(g=>{c.scene=g.scene;c.clips=g.animations;prepChars();for(const e of [P,...peds,...CONTACTS])if(e.ch===k&&e._m){dynG.remove(e._m);e._m=null;const i=dyn.indexOf(e);if(i>=0)dyn.splice(i,1);}}).catch(e=>console.warn('model unavailable:',k,e));}
 function castOf(o,a,d){if(!o||typeof o!=='object'||(d||0)>6)return;if(Array.isArray(o)){for(const v of o)castOf(v,a,(d||0)+1);return;}if(typeof o.w==='string'&&typeof o.t==='string'){a.add(o.w);return;}for(const k of ['intro','outro','post','steps','radio','lines','done'])if(o[k])castOf(o[k],a,(d||0)+1);}
@@ -1210,7 +1212,8 @@ function mkPed(p){const G=new THREE.Group(),u=G.userData,pl=p===P,cop=p.kind==='
    else if(c.my){}
    else if(p.ch==='man'||p.ch==='woman'){q.material=nm==='clothing'?tinted(q.material,sh):nm==='pants'?tinted(q.material,pa):nm==='skin'?tinted(q.material,LK.tn||(tn==='#ffffff'?TONE[1]:tn)):nm==='hair'?tinted(q.material,LK.hair||pick(HAIR)):nm==='shoes'?tinted(q.material,'#2a2622'):q.material;}
    else q.material=tinted(q.material,one);});
-  m.traverse(n=>{if(n.isBone&&!u.head&&/Head$/.test(n.name))u.head=n;if(n.isMesh&&n.morphTargetDictionary){const d=n.morphTargetDictionary;if(d.mouthOpen!=null){(u.mo=u.mo||[]).push([n,d.mouthOpen,d.mouthSmile]);}}});u.mx=new THREE.AnimationMixer(m);const A=n=>{const cl=c.anim&&c.anim[n];if(!cl)return null;const a=u.mx.clipAction(cl);a.play();return a;};u.idle=A('Idle');u.walk=A('Walk');u.run=A('Run');if(u.walk&&u.idle)u.walk.setEffectiveWeight(0);if(u.run)u.run.setEffectiveWeight(0);u.w=[1,0,0];u.mx.update(Math.random());if(pl)attachGuns(u,m,['pistol','smg','shotgun','rifle']);else if(cop)attachGuns(u,m,['pistol']);}
+  if(c.my&&VRD&&VRD[p.ch]){const R=vrMake(THREE,VRD[p.ch],LOW);if(R){u.vr=R;m.traverse(q=>{if(q.isSkinnedMesh&&q.material&&q.material.map){q.material=q.material.clone();vrPatch(q.material,R,true);}});const MN=R.mrNames;if(MN){const f=n=>m.getObjectByName(n);R.MR={root:f(MN.root),jaw:f(MN.jaw),tongue:f(MN.tongue),cav:f(MN.cav)};if(R.MR.root)R.MR.root.visible=false;if(R.MR.tongue&&MN.tongueBase)R.MR.tongueBase=new THREE.Vector3().fromArray(MN.tongueBase);if(R.MR.cav&&MN.cavBase)R.MR.cavBase=new THREE.Vector3().fromArray(MN.cavBase);}}}
+   m.traverse(n=>{if(n.isBone&&!u.head&&/Head$/.test(n.name))u.head=n;if(n.isMesh&&n.morphTargetDictionary){const d=n.morphTargetDictionary;if(d.mouthOpen!=null){(u.mo=u.mo||[]).push([n,d.mouthOpen,d.mouthSmile]);}}});u.mx=new THREE.AnimationMixer(m);const A=n=>{const cl=c.anim&&c.anim[n];if(!cl)return null;const a=u.mx.clipAction(cl);a.play();return a;};u.idle=A('Idle');u.walk=A('Walk');u.run=A('Run');if(u.walk&&u.idle)u.walk.setEffectiveWeight(0);if(u.run)u.run.setEffectiveWeight(0);u.w=[1,0,0];u.mx.update(Math.random());if(pl)attachGuns(u,m,['pistol','smg','shotgun','rifle']);else if(cop)attachGuns(u,m,['pistol']);}
  else{const In=new THREE.Group();G.add(In);u.In=In;box(3.4,7.5,6.2,pl?'#eee':cop?'#27407a':p.col,0,13,0,In);box(3.4,3.8,3.4,'#d9a982',0,19.6,0,In);box(3,9,5.6,'#333',0,4.5,0,In);}
  if(p.nm){const s=textSprite(p.nm,'#ffe9a0',0.22);s.position.y=27;G.add(s);}
  G.add(blob(9.5,9.5));
@@ -1221,6 +1224,9 @@ function syncPed(p,dead,dt){const m=ent(p,mkPed),u=m.userData,ride=p===P&&P.car&
   if(u.idle){const t=u.sp<3?[1,0,0]:u.sp<32?[0,1,0]:[0,0,1],k=Math.min(1,dt*9);for(let i=0;i<3;i++)u.w[i]+=(t[i]-u.w[i])*k;u.idle.setEffectiveWeight(u.w[0]);u.walk.setEffectiveWeight(u.w[1]);u.run.setEffectiveWeight(u.w[2]);u.walk.timeScale=clamp(u.sp/15,0.7,1.7);u.run.timeScale=clamp(u.sp/58,0.75,1.5);}
   else if(u.walk)u.walk.timeScale=u.sp<3?0:clamp(u.sp/14,0.7,3.2);
   if(Math.abs(p.x-P.x)+Math.abs(p.y-P.y)<2400)u.mx.update(dt);
+   if(u.vr&&u.vr.hfix&&u.head){/* these heads were tipped in the bind pose so the face could be fitted; the head bone tips them back */const h=u.head;if(u.hpost&&h.quaternion.equals(u.hpost))h.quaternion.copy(u.hpre);u.hpre=h.quaternion.clone();
+    if(!u.hroot){let r=h;while(r.parent&&r.name!=='AutoRig')r=r.parent;u.hroot=r;u.hdq=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),u.vr.hfix*Math.PI/180);}
+    h.parent.updateWorldMatrix(true,false);const pw=h.parent.getWorldQuaternion(new THREE.Quaternion()),rw=u.hroot.getWorldQuaternion(new THREE.Quaternion()),dw=rw.clone().multiply(u.hdq).multiply(rw.clone().invert());h.quaternion.premultiply(pw.clone().invert().multiply(dw).multiply(pw));u.hpost=h.quaternion.clone();}
   {const tk=p.talk&&CUT&&!ride&&!p.pose?1:0,wvT=p.wave?1:0;u.wv=(u.wv||0)+(wvT-(u.wv||0))*Math.min(1,dt*5);u.tg=(u.tg||0)+(tk-(u.tg||0))*Math.min(1,dt*3.5);
   // bones the clips do not drive keep whatever was last written to them, so put those back before posing again
   if(u.bw){for(const k in u.bw){const bn=u.bn[k];if(bn.quaternion.equals(u.bw[k]))bn.quaternion.copy(u.br[k]);}u.bw=null;}
@@ -1236,10 +1242,14 @@ function syncPed(p,dead,dt){const m=ent(p,mkPed),u=m.userData,ride=p===P&&P.car&
      if(B.LeftArm&&B.LeftForeArm&&B.LeftHand){aimBone(B.LeftArm,B.LeftForeArm,D(0.15,-0.2,-1),e*0.4);aimBone(B.LeftForeArm,B.LeftHand,D(1,0.2-0.15*s2,-0.25+0.3*u.gl),e*0.5);}}}
    u.bw={};for(const k in B)u.bw[k]=B[k].quaternion.clone();}}
   if(p.pose&&!dead&&m.visible){if(!u.pb){u.pb={};u.pr={};m.traverse(n=>{if(n.isBone){const k=n.name.replace(/^mixamorig:?/,'');u.pb[k]=n;u.pr[k]=n.quaternion.clone();}});}
-   if(u.pw){for(const k in u.pw){const bn=u.pb[k];if(bn&&bn.quaternion.equals(u.pw[k]))bn.quaternion.copy(u.pr[k]);}}p.pose(p,u.pb,dt);u.pw={};for(const k in u.pb)u.pw[k]=u.pb[k].quaternion.clone();}
+   if(u.pw){for(const k in u.pw){const bn=u.pb[k];if(bn&&bn.quaternion.equals(u.pw[k]))bn.quaternion.copy(u.pr[k]);}}if(!u.pb.headfront&&u.pb.Head){const hb=u.pb.Head,o=new THREE.Object3D();o.name='headfront';hb.updateWorldMatrix(true,false);const hw=hb.getWorldPosition(new THREE.Vector3()),fw=new THREE.Vector3(0,0,1).applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion()));o.position.copy(hb.worldToLocal(hw.clone().addScaledVector(fw,2)));hb.add(o);u.pb.headfront=o;}
+   p.pose(p,u.pb,dt);u.pw={};for(const k in u.pb)if(u.pb[k].isBone)u.pw[k]=u.pb[k].quaternion.clone();}
   else if(u.pw&&u.pb){for(const k in u.pw){const bn=u.pb[k];if(bn&&bn.quaternion.equals(u.pw[k]))bn.quaternion.copy(u.pr[k]);}u.pw=null;}
-  if(!!p.jumpsuit!==!!u.js&&u.In){u.js=!!p.jumpsuit;const tx=u.js?jsTex(p.ch):null;u.In.traverse(q=>{if(!q.isMesh)return;if(!q.userData.m0)q.userData.m0=q.material;if(u.js&&tx){const mm=q.userData.m0.clone();mm.map=tx;q.material=mm;}else q.material=q.userData.m0;});}
-  if(!u.mo&&u.head&&p.talk){u.head.rotation.x+=Math.sin(time*11+u.px)*0.045*(0.6+0.4*Math.sin(time*3.9));u.head.rotation.y+=Math.sin(time*2.3+u.py)*0.03;}
+  if(!!p.jumpsuit!==!!u.js&&u.In){u.js=!!p.jumpsuit;const tx=u.js?jsTex(p.ch):null;u.In.traverse(q=>{if(!q.isMesh)return;if(!q.userData.m0)q.userData.m0=q.material;if(u.js&&tx){const mm=q.userData.m0.clone();mm.map=tx;if(u.vr&&q.isSkinnedMesh)vrPatch(mm,u.vr,true);q.material=mm;}else q.material=q.userData.m0;});}
+  if(u.vr&&!dead&&m.visible){const R=u.vr,dx=p.x-cam3.position.x,dz=p.y-cam3.position.z,near=dx*dx+dz*dz<(CUT?1200:420)**2;
+   if(near||!R.idle){R.idle=!near;const tk=p.talkLvl!=null?p.talkLvl:p.talk?Math.max(0,voxLevel()):0;let look=null;if(p.lk&&u.head){const q=p.lk();u.head.getWorldPosition(_a1);_a2.set(q[0]-_a1.x,q[1]-_a1.y,q[2]-_a1.z).normalize();u.head.getWorldQuaternion(_vq).invert();_a2.applyQuaternion(_vq);look=[clamp(Math.atan2(_a2.x,_a2.z)*0.9,-.5,.5),clamp(Math.asin(clamp(_a2.y,-1,1))*0.9,-.3,.3)];}
+    const v=vrLife(R,performance.now()/1000,dt,{talk:tk,mood:p.mood||(CUT&&p===P?'tired':null),look});if(u.head)u.head.updateWorldMatrix(true,false);vrApply(R,v,u.head);}}
+  if(!u.mo&&u.head&&p.talk&&(!u.vr||u.vr.conf<0.2)){u.head.rotation.x+=Math.sin(time*11+u.px)*0.045*(0.6+0.4*Math.sin(time*3.9));u.head.rotation.y+=Math.sin(time*2.3+u.py)*0.03;}
   if(u.mo){const lv=voxLevel(),tv=p.talk?(lv>=0?lv:0.18+0.62*Math.abs(Math.sin(time*12.5+u.px))*(0.55+0.45*Math.sin(time*4.7+u.py))):0;u.mv=(u.mv||0)+(tv-(u.mv||0))*Math.min(1,dt*20);for(const q of u.mo){q[0].morphTargetInfluences[q[1]]=u.mv;if(q[2]!=null)q[0].morphTargetInfluences[q[2]]=p.talk?0.12:0;}}}
  if(u.guns){const pl=p===P,cop=p.kind==='cop',wp=pl?(P.ammo>0?P.wp:null):(cop&&stars>0?'pistol':null);for(const k in u.guns)u.guns[k].visible=!dead&&k===wp&&!p.nogun;
   const aim=!dead&&wp&&!p.nogun&&(pl?(AIM||P.shot>time-0.45):(stars>=2&&p.cd<0.5&&dist(p.x,p.y,P.x,P.y)<480));
