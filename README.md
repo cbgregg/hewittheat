@@ -45,6 +45,19 @@ Each line in story.json can carry three optional fields that shape the delivery:
 
 Silence at the start and end of each clip is trimmed when it plays, loudness is evened out between clips, and phone and radio lines go through a small band-pass filter.
 
+## Street detail
+
+`streetDetail()` in js/game.js dresses every street from the road network when the city loads, so nothing is hand-placed:
+
+- Paint: double yellow lines and lane dashes on the arterials, a dashed centre line and parking lines on collector streets, ladder crosswalks at signals and on bigger streets, and stop bars. Quiet residential streets stay unpainted, as they are in real life.
+- Signs: stop signs on the minor approaches of unsignalled junctions (all-way where the streets are equal), and a green name sign on one corner of every junction, lettered from the street names.
+- About 5,600 street trees along the sidewalks, 3,300 yard trees on open lawns, and shrubs along house walls. All are tinted slightly differently and drawn only near the player.
+- Wooden utility poles with sagging wires on the local streets.
+- Manholes in the lanes and storm drains at the curbs.
+- On the busier streets: parking meters, newspaper boxes, bins, bike racks, planters and benches.
+
+`tools/ground_textures.py` makes the tileable asphalt (aggregate, a patch, sealed cracks), sidewalk concrete with 1.6 m slab joints, and its bump map.
+
 ## Fictional names
 
 The map is real downtown Everett, but the game calls the city Smokestack and respells every named street (Hewitt Ave is Hewett Ave, Colby is Kolby, Rucker is Rukker, and so on; numbered streets keep their numbers). Places named after the city follow along: Smokestack Station, Smokestack Public Library, the Port of Smokestack. The spellings were chosen to sound the same, so the recorded dialogue still matches.
