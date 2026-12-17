@@ -7,6 +7,8 @@ import json, re, sys
 CITY = ('Everett', 'Smokestack')
 # where a name stands for the city itself it is the full 'Smokestack City'; institutions keep the short form
 CITY_FULL = {'Downtown Smokestack': 'Downtown Smokestack City'}
+# neighbours on the county map (the I-420 signs in js/game.js use the same names: Emerald City, Bellinghamster, Mount Verdant, Raincouver BC)
+NEIGHBOURS = {'"Marysville"': '"Merryville"', '"Seattle Hill Rd"': '"Emerald Hill Rd"'}
 # whole street names; numbered streets stay as they are
 STREETS = {
  'Pigeon Creek Rd':'Pidgeon Creek Rd','Grand Ave':'Grande Ave','E Grand Ave':'E Grande Ave','Hoyt Ave':'Hoyte Ave','Wetmore Ave':'Whetmore Ave',
@@ -37,6 +39,7 @@ def R(s):
     s = _full.sub(lambda m: STREETS[m.group(1)], s)
     s = _word.sub(lambda m: WORDS[m.group(1)], s)
     for a, b in CITY_FULL.items(): s = re.sub(re.escape(a) + r'(?! City)', b, s)
+    for a, b in NEIGHBOURS.items(): s = s.replace(a, b)
     for i, k in hold.items(): s = s.replace('\x00%d\x00' % i, k)
     return s
 
