@@ -96,9 +96,13 @@ function carBlocked(x,y,a,c){const co=Math.cos(a),si=Math.sin(a),h=c.l/2-4,s=c.w
 function viewR(){return 900;}
 function spawnOK(x,y,fr,bk){const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy),f=dx*Math.cos(yaw)+dy*Math.sin(yaw);return f>-300?(d>fr&&d<fr+700):(d>bk&&d<bk+700);}
 function farOff(x,y,fr,bk){const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy),f=dx*Math.cos(yaw)+dy*Math.sin(yaw);return d>fr||(f<-300&&d>bk);}
+// how busy the roads are by hour, weekday pattern (1 = rush hour); and how much traffic each road class carries per metre
+const TRAFH=[[0,0.12],[5,0.14],[6,0.45],[7,0.85],[8,1],[9,0.78],[11,0.7],[13,0.76],[15,0.86],[16.5,1],[18,0.9],[19,0.62],[21,0.42],[23,0.22],[24,0.12]];
+function trafK(){const h=gmin()/60;for(let i=1;i<TRAFH.length;i++)if(h<=TRAFH[i][0]){const a=TRAFH[i-1],b=TRAFH[i];return a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0]);}return 0.12;}
+const CLSW={1:10,2:5,3:5,4:4,5:4,6:2,7:1,8:0.45};
 function spawnTraffic(kind,any){
- for(let t=0;t<60;t++){const ni=(Math.random()*nodes.length)|0,n=nodes[ni];if(!n.nb.length||!(any?dist(n.x,n.y,P.x,P.y)>400&&dist(n.x,n.y,P.x,P.y)<3600:spawnOK(n.x,n.y,2700,800)))continue;
-  const bi=pick(n.nb),b=nodes[bi],e=lane(ni,bi);if(cars.some(c=>dist(c.x,c.y,e.sx,e.sy)<100))continue;
+ for(let t=0;t<220;t++){const ni=(Math.random()*nodes.length)|0,n=nodes[ni];if(!n.nb.length||!(any?dist(n.x,n.y,P.x,P.y)>400&&dist(n.x,n.y,P.x,P.y)<3600:spawnOK(n.x,n.y,2700,800)))continue;
+  const bi=pick(n.nb),b=nodes[bi],ed=edges.get(ni*65536+bi);if(kind!=='cop'&&ed&&Math.random()*10>(CLSW[ed.cls]||1))continue;if(kind==='bus'&&ed&&ed.cls===1)continue;const e=lane(ni,bi);if(cars.some(c=>dist(c.x,c.y,e.sx,e.sy)<100))continue;
   const c=makeCar(e.sx,e.sy,Math.atan2(b.y-n.y,b.x-n.x),kind);c.drv=kind==='cop'?'cop':'ai';c.ai={a:ni,b:bi};c.v=50;return c;}
  return null;}
 function makePed(x,y,kind){const p={x,y,a:pick([0,PI/2,PI,-PI/2]),hp:kind==='cop'?100:60,kind:kind||'civ',st:'walk',t:rand(2,8),dead:false,cd:1,j:0,col:pick(['#c96f6f','#6f8fc9','#7fc96f','#c9b86f','#b36fc9','#e0e0e0','#555','#d98f4f'])};peds.push(p);return p;}
@@ -477,8 +481,8 @@ function update(dt){
  peds=peds.filter(p=>!(p.dead&&p.t>25)&&!farOff(p.x,p.y,3000,1500));
  // spawning
  let nt=0,np=0;for(const c of cars)if(c.drv==='ai')nt++;for(const p of peds)if(!p.dead&&p.kind==='civ')np++;
- if(nt<(LOW?16:24)){const r=Math.random();spawnTraffic(r<0.1?'taxi':r<0.19?'truck':r<0.25?'bus':r<0.28?'amb':'civ');}
- if(np<(LOW?16:30))spawnPed();
+ const tk=trafK();if(nt<Math.max(6,Math.round((LOW?30:64)*tk))){const r=Math.random();spawnTraffic(r<0.1?'taxi':r<0.19?'truck':r<0.25?'bus':r<0.28?'amb':'civ');}
+ if(np<Math.max(6,Math.round((LOW?18:36)*Math.min(1,tk*1.15))))spawnPed();
  // wanted
  let ns=0;while(ns<5&&pts>=TH[ns+1])ns++;stars=ns;dispCd-=dt;scrCd-=dt;if(ns>pStars&&dispCd<=0){vo('disp_s'+ns,null,null,1.2);dispCd=6;}pStars=ns;
  if(NAV&&!P.dead&&P.y<NAV.cy+2600&&P.x<NAV.cx+2600&&tileAt(P.x,P.y)===CONC&&dist(P.x,P.y,NAV.cx,NAV.cy)<3000){if(pts<9){pts=9;say('RESTRICTED: Naval Station Smokestack',3);}cool=0;}
@@ -1061,7 +1065,7 @@ function setMarker(k,x,y,vis){const m=MK[k];vis=vis&&!CUT;m.visible=vis;if(!vis)
 function init3D(){
  ren=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,powerPreference:'high-performance'});ren.outputColorSpace=THREE.SRGBColorSpace;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=0.82;if(!new URLSearchParams(location.search).has('nofx'))initFX();
  ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
- scene=new THREE.Scene();scene.background=new THREE.Color(0xb7c6d6);scene.fog=new THREE.Fog(0xc3d0dc,1800,LOW?5200:7000);
+ scene=new THREE.Scene();scene.background=new THREE.Color(0xb7c6d6);scene.fog=new THREE.Fog(0xc3d0dc,LOW?2600:3400,LOW?5600:7400);
  cam3=new THREE.PerspectiveCamera(60,1,3,LOW?5600:7400);
  sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.castShadow=true;const sm=LOW?1024:4096;sun.shadow.mapSize.set(sm,sm);const sc=sun.shadow.camera;sc.left=-1100;sc.right=1100;sc.top=1100;sc.bottom=-1100;sc.near=10;sc.far=5000;sun.shadow.bias=-0.0004;sun.shadow.normalBias=2.5;scene.add(sun);scene.add(sun.target);
  BOX=new THREE.BoxGeometry(1,1,1);SPH=new THREE.SphereGeometry(1,10,8);CYL=new THREE.CylinderGeometry(20,20,44,18,1,true);
@@ -1186,7 +1190,7 @@ function mkSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrit
   vec3 zen=mix(vec3(0.004,0.008,0.022),vec3(0.10,0.27,0.72),day),hor=mix(vec3(0.012,0.018,0.04),vec3(0.60,0.75,0.93),day);
   float gold=day*(1.-smoothstep(0.05,0.5,se));hor=mix(hor,vec3(1.0,0.50,0.20),gold*(0.3+0.7*pow(sd,2.5)));zen=mix(zen,vec3(0.22,0.20,0.46),gold*0.55);
   vec3 c=mix(zen,hor,hz);
-  c+=vec3(1.0,0.72,0.42)*pow(sd,10.)*0.4*min(1.,day*3.);c+=vec3(1.0,0.95,0.86)*smoothstep(0.99955,0.9998,sd)*30.*step(-0.02,se)*min(1.,day*4.+gold);
+  c+=vec3(1.0,0.72,0.42)*pow(sd,10.)*0.4*min(1.,day*3.);c+=vec3(1.0,0.95,0.86)*smoothstep(0.99994,0.99997,sd)*24.*step(-0.02,se)*min(1.,day*4.+gold);
   float md=max(dot(v,moonD),0.);c+=(vec3(0.85,0.9,1.0)*smoothstep(0.9996,0.99975,md)*1.6+vec3(0.25,0.33,0.6)*pow(md,80.)*0.12)*night;
   vec3 q=v*190.,qi=floor(q),qf=fract(q)-0.5;float sr=h(qi.xy+qi.z*13.7);c+=vec3(0.9,0.93,1.0)*step(0.992,sr)*smoothstep(0.16,0.02,length(qf))*night*smoothstep(0.03,0.3,v.y)*(0.5+0.5*sin(t*1.7+sr*90.))*0.9;
   vec2 cp=v.xz/(v.y+0.2)*1.5+vec2(t*0.006,t*0.003);float f=fbm(cp),cl=smoothstep(0.46,0.8,f)*smoothstep(-0.02,0.2,v.y);
@@ -1196,15 +1200,26 @@ function mkSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrit
   #include <colorspace_fragment>
  }`});
  SKY=new THREE.Mesh(new THREE.SphereGeometry(4800,32,18),m);SKY.frustumCulled=false;SKY.renderOrder=-10;scene.add(SKY);}
+// the real sun over Everett (47.98 N, 122.20 W) for today's date, with the game clock read as Pacific time (DST observed)
+const SUNDATE=(()=>{const q=new URLSearchParams(location.search).get('date'),d=q&&!isNaN(Date.parse(q))?new Date(q+'T12:00:00'):new Date(),y=d.getFullYear(),doy=Math.round((Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,0))/864e5),
+ sun2=(m,k)=>{const f=new Date(Date.UTC(y,m,1));return 1+((7-f.getUTCDay())%7)+7*(k-1);},t=Date.UTC(y,d.getMonth(),d.getDate()),dst=t>=Date.UTC(y,2,sun2(2,2))&&t<Date.UTC(y,10,sun2(10,1));return{doy,tz:dst?-7:-8};})();
+function solar(h){const g=2*PI/365*(SUNDATE.doy-1+(h-12)/24),lat=47.98*PI/180,
+ eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
+ dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
+ ha=((h*60+eot+4*-122.20-60*SUNDATE.tz)/4-180)*PI/180,el=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha)),
+ az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(lat)-Math.tan(dec)*Math.cos(lat))+PI;return{el,az};}
 function dayNight(){const h=gmin()/60,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
- const dt_=(h-6)/14,isDay=dt_>0&&dt_<1,nt=((h+4)%24)/10,u=isDay?dt_:nt,el=Math.sin(u*PI)*(isDay?1.0:0.8),az=u*PI;
- SUNV.set(Math.cos(az)*Math.cos(Math.max(el,0.14)),Math.sin(Math.max(el,0.14)),Math.sin(az)*Math.cos(Math.max(el,0.14))+0.18).normalize();
+ const so=solar(h),isDay=so.el>-0.035;let el,az;
+ if(isDay){el=so.el;const e2=Math.max(el,0.1);SUNV.set(Math.cos(e2)*Math.sin(so.az),Math.sin(e2),-Math.cos(e2)*Math.cos(so.az)).normalize();}
+ else{const nt=((h+4)%24)/10;el=Math.sin(nt*PI)*0.8;az=nt*PI;SUNV.set(Math.cos(az)*Math.cos(Math.max(el,0.14)),Math.sin(Math.max(el,0.14)),Math.sin(az)*Math.cos(Math.max(el,0.14))+0.18).normalize();}
  const up=Math.sin(el),day=isDay?ss(0.0,0.3,up):0,night=1-(isDay?ss(-0.02,0.16,up):0);NIGHT.value=night;
  if(DN.inset){sun.intensity=0.8*(DN.insetK||1);sun.color.copy(DN.c1);DN.k=DN.insetK||1;}
- else{if(isDay){sun.color.copy(DN.c0).lerp(DN.c1,ss(0.08,0.5,up));sun.intensity=2.6*ss(0.0,0.3,up);}else{sun.color.copy(DN.cm);sun.intensity=0.7*ss(0.0,0.25,up);}DN.k=0.36+0.64*(1-night);}
- rainTick(gDt);preTick();ambTick();if(DN.flash>0){DN.k+=DN.flash*1.1;DN.flash=Math.max(0,DN.flash-gDt*4.5);if(FX)FX.mat.uniforms.ex.value=0.86*DN.k;ren.toneMappingExposure=0.82*DN.k;}if(!SKY)mkSky();{const U=SKY.material.uniforms;SKY.position.copy(cam3.position);U.day.value=1-night;U.night.value=night;U.t.value=time;U.k.value=DN.k;if(isDay){U.sunD.value.copy(SUNV);U.moonD.value.set(-SUNV.x,-0.3,-SUNV.z).normalize();}else{U.moonD.value.copy(SUNV);U.sunD.value.set(-SUNV.x,-0.25,-SUNV.z).normalize();}if(scene.background&&scene.background.isTexture)scene.background=null;}
+ else{if(isDay){const ed=Math.max(el*180/PI,-1),AM=1/(Math.max(Math.sin(el),0)+0.50572*Math.pow(ed+6.07995,-1.6364)),tr=Math.pow(0.7,Math.pow(AM,0.678))/0.7;sun.color.setRGB(Math.exp(-0.02*(AM-1)),0.97*Math.exp(-0.06*(AM-1)),0.93*Math.exp(-0.13*(AM-1)));sun.intensity=6.2*tr*ss(-0.01,0.08,up);}else{sun.color.copy(DN.cm);sun.intensity=0.7*ss(0.0,0.25,up);}DN.k=0.36+0.64*(1-night);}
+ if(!DN.hemi){DN.hemi=new THREE.HemisphereLight(0xd6dde4,0x8f8170,0);scene.add(DN.hemi);}DN.hemi.intensity=(DN.inset?0:0.55*ss(-0.02,0.2,up))*(1-night);
+ {const eD=isDay&&!DN.inset?0.51*Math.min(2.2,Math.pow(7.2/(sun.intensity*Math.max(up,0)+1.6),0.75)):1;DN.e=eD+(1-eD)*night;}
+ rainTick(gDt);preTick();ambTick();if(DN.flash>0){DN.k+=DN.flash*1.1;DN.flash=Math.max(0,DN.flash-gDt*4.5);if(FX)FX.mat.uniforms.ex.value=0.86*DN.k*(DN.e||1);ren.toneMappingExposure=0.82*DN.k*(DN.e||1);}if(!SKY)mkSky();{const U=SKY.material.uniforms;SKY.position.copy(cam3.position);U.day.value=1-night;U.night.value=night;U.t.value=time;U.k.value=DN.k;if(isDay){U.sunD.value.copy(SUNV);U.moonD.value.set(-SUNV.x,-0.3,-SUNV.z).normalize();}else{U.moonD.value.copy(SUNV);U.sunD.value.set(-SUNV.x,-0.25,-SUNV.z).normalize();}if(scene.background&&scene.background.isTexture)scene.background=null;}
 if(scene.fog){const gold=isDay?(1-ss(0.1,0.45,up))*(1-night):0;scene.fog.color.copy(DN.f0).lerp(DN.f2,gold*0.55).lerp(DN.f1,night);}
- if(FX)FX.mat.uniforms.ex.value=0.86*DN.k;ren.toneMappingExposure=0.82*DN.k;
+ if(FX)FX.mat.uniforms.ex.value=0.86*DN.k*(DN.e||1);ren.toneMappingExposure=0.82*DN.k*(DN.e||1);
  const boost=1/Math.max(DN.k,0.3);for(const m of [MAT.tlNS,MAT.tlEW])if(m)m.color.multiplyScalar(boost);
  if(DN.glow){DN.glow.visible=night>0.05;DN.glowM.color.setRGB(3.2*night*boost,2.5*night*boost,1.5*night*boost);}
  if(DN.pool.length&&time-DN.pt>0.4){DN.pt=time;const cx=P.x,cy=P.y;const near=DN.lit.map(l=>[(l.x-cx)**2+(l.z-cy)**2,l]).sort((a,b)=>a[0]-b[0]);
@@ -1303,7 +1318,7 @@ function buildBig(){if(bigmap)return bigmap;bigmap=document.createElement('canva
 /* ---------- BOOT ---------- */
 function reset(){cars=[];peds=[];fx=[];picks=[];stains=[];pts=0;stars=0;M=null;for(const s of SPOTS){s.on=false;s.taken=false;}
  const s=lm('Smokestack Station');P.x=s.curb.x+T*5;P.y=s.curb.y;if(solidAt(P.x,P.y)){P.x=s.door.x;P.y=s.door.y;}P.hp=100;P.car=null;P.dead=0;cam.x=P.x;cam.y=P.y;yaw=PI;
- streamSpots(true);for(let i=0;i<(LOW?12:22);i++)spawnTraffic(i===3?'taxi':i===7?'bus':'civ',true);for(let i=0;i<(LOW?10:22);i++)spawnPed(true);}
+ streamSpots(true);{const n0=Math.max(6,Math.round((LOW?24:48)*trafK()));for(let i=0;i<n0;i++)spawnTraffic(i===3?'taxi':i===7?'bus':'civ',true);}for(let i=0;i<(LOW?10:22);i++)spawnPed(true);}
 function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;hc.width=W*DPR;hc.height=H*DPR;ren.setPixelRatio(Math.min(window.devicePixelRatio||1,LOW?1.25:2));ren.setSize(W,H,false);cam3.aspect=W/H;cam3.fov=W<H?66:56;cam3.updateProjectionMatrix();}
 let last=0;
 let fpsN=0,fpsT=0,qual=2,shHalf=false;

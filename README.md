@@ -229,3 +229,9 @@ The film pass switches itself off on devices that cannot hold 25 frames a second
 
 `buildings.html` (on the site at `/buildings.html`) lists every building in the game on a map: tap one to see its number, nearest landmark, kind, storeys, footprint size and the wall and roof it currently has, with a link to street view at its approximate real position. A form sets the wall, colours, storeys, storefront, awning and state and takes a note. Changes are kept in the browser; Export or Copy produces `overrides.json`. Put that file in `data/` and run `tools/citygen.py` to rebuild the city with those changes (`data/buildings.json` is the list the browser reads, written by the same tool).
 
+
+## Light and traffic
+
+The sun follows its real path over Everett (47.98° N) for today's date, with the game clock read as Pacific time. In December it rises around 7:55 and sets around 16:17, staying under 19° at noon, so shadows are long all day. In June it climbs to about 65° and sets after 21:00. Sunlight dims and warms with the amount of air it passes through, the exposure adapts like an eye, there's a little warm bounce light from the ground in shade, and the haze starts further out. Add `?date=2026-06-21` (any date) to the URL to see another season.
+
+Traffic follows a weekday pattern: rush hours around 8:00 and 16:30, quieter middays, a thin trickle after midnight. Up to 64 AI vehicles at peak (30 on phones), placed by road type, so the freeway and arterials are busy and residential streets are quiet. Pedestrians follow the same curve.
