@@ -235,3 +235,18 @@ The film pass switches itself off on devices that cannot hold 25 frames a second
 The sun follows its real path over Everett (47.98° N) for today's date, with the game clock read as Pacific time. In December it rises around 7:55 and sets around 16:17, staying under 19° at noon, so shadows are long all day. In June it climbs to about 65° and sets after 21:00. Sunlight dims and warms with the amount of air it passes through, the exposure adapts like an eye, there's a little warm bounce light from the ground in shade, and the haze starts further out. Add `?date=2026-06-21` (any date) to the URL to see another season.
 
 Traffic follows a weekday pattern: rush hours around 8:00 and 16:30, quieter middays, a thin trickle after midnight. Up to 64 AI vehicles at peak (30 on phones), placed by road type, so the freeway and arterials are busy and residential streets are quiet. Pedestrians follow the same curve.
+
+## Opening: the jail release
+
+A new story start plays before the prologue (`jailOpen` in js/game.js): Danny in an orange jumpsuit on his bunk in C-Block at 10:41 PM, Deputy Kowalski unlocks the sliding cell door, the walk down the cell block (an inmate watches from his bars), the sally port, the property window (wallet, stopped watch, forty dollars, the release form), a cut to black while he changes, and out the exit door into the light, straight into Danny's prologue voice-over and his bike at the kerb.
+
+- The set is built in code out past the map edge: painted cinderblock with tally marks in Danny's cell, a polished concrete floor, cell bars and a sliding barred door, steel bunks and toilets, fluorescent fixtures (one flickers), signage, a wall clock, the counter with a plexiglass window, the property tray and the exit door. It's lit by its own lights: a spotlight throws the bars' shadows across Danny, and a generated interior environment handles reflections.
+- Actors are posed on top of their walk and idle clips (`jPose`): sitting with elbows on knees, standing up, keys at the lock, beckoning, hands on the belt, signing, carrying the property bag, holding up the parking ticket, a clerk typing, an inmate gripping his bars, and heads that turn to look at whoever is talking. A small director (`jx`, `walkTo`, `tw`) moves them along paths with eased starts and stops and footsteps.
+- The jumpsuits are recoloured copies of the character textures (`tex/danny_jumpsuit.jpg`, `tex/inmate_jumpsuit.jpg`), made by `tools/jumpsuit.py` from each model's skin weights so only the torso, arms and legs change.
+- 19 new voiced lines (Danny, Deputy Kowalski, the property clerk) are in `data/vo_c0.json` as `v_jl_*`.
+
+At the end, Danny is placed right beside his motorcycle with a YOUR BIKE marker over it, and E / ENTER picks it from about 9 m away.
+
+## Camera look
+
+Cutscenes get a shallow depth of field focused on whoever the camera is looking at (stronger for close shots). Outdoors, a faint lens flare follows the sun when it's in view and not blocked. Bright lights throw a soft horizontal streak. The grade is a little warmer in the highlights and cooler in the shadows, with more saturation and stronger bloom. Phones skip the flare and streaks.
